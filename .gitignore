@@ -10,7 +10,6 @@ signingkey.jks
 .codestable/
 .codegraph/
 .pi/
-AGENTS.md
 .gitattributes
 derived/
 mihon-*.md

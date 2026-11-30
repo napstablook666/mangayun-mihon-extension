@@ -1,0 +1,39 @@
+# Agent 工作规则（komikku 仓库）
+
+本仓库是 MangaYun Mihon 扩展（Keiyoushi 风格）+ 发布流水线。全局 `~/.pi/agent/AGENTS.md` 的通用规则仍然适用，这里只放本仓库特有的。从 2026-11-30 复盘（docs/retrospectives/）沉淀。
+
+## 开工前：preflight
+
+移植、构建、发布类任务开工前先跑一次：
+
+```
+powershell -ExecutionPolicy Bypass -File scripts/dev-preflight.ps1
+```
+
+它一次验完 JDK 21、kotlinc、cargo、gradlew、JAVA_HOME。失败就先修环境再动手，不要边干边撞。环境前提没验证就开工的代价已实测：kotlinc 缺 shim、JAVA_HOME 指错路径、gradle 拉全仓库，各付了一轮调试。
+
+## 简报与规格：引用代码，不引用记忆
+
+给子代理的简报里写规范（函数签名、请求格式、header 名）时，必须先读代码并引用 `path:line`，禁止凭记忆写。QA/审阅拿简报对代码时，简报过期会让子代理误报 FAIL，白走一轮往返。
+
+## 生成物不含手写内容
+
+工具生成的文件（rust-anything 的 `src/lib.rs`、生成的 java wrapper、发布脚本的输出）只由工具写。测试与手写内容放 `tests/` 或独立文件。`rust-anything refresh` 会整体重新生成 lib.rs，手写内容会被抹掉——已实测两次。
+
+size gate 计 `port.rs` 行数：测试放 `tests/`，不要放 port.rs 的 `cfg(test)` 模块，否则会顶破 3x 线。
+
+## gate 优先于审阅建议
+
+审阅者的修复建议如果会让某项 gate（size、diff 用例数、编译）再挂，完成条件优先：先在本地跑 gate 验证建议，再决定采纳或推翻。不要靠两轮往返收敛。
+
+## 接手文件先查遗留
+
+编辑一个文件前先 `git diff` 看它有没有未提交的遗留改动。有就先把遗留拆成独立提交，再做自己的改动——一个文件两个关注点会让提交保护机制拒提交，手工拆 patch 很痛。
+
+## 发布
+
+发布流程与检查以 `docs/development/release-checklist.md` 为准，站点契约以 `docs/development/site-contracts.md` 为准。打 tag 前本地跑一遍 CI 同款测试：
+
+```
+PYTHONDONTWRITEBYTECODE=1 py -3 -m unittest discover -s .github/scripts -p 'test_*.py'
+```
