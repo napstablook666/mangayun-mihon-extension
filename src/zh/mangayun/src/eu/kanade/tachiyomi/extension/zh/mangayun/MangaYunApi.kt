@@ -7,7 +7,6 @@ import keiyoushi.utils.toJsonString
 import okhttp3.Headers
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
-import java.security.MessageDigest
 
 internal class MangaYunApi(private val source: MangaYun) {
 
@@ -65,54 +64,23 @@ internal class MangaYunApi(private val source: MangaYun) {
         return response.parseAs()
     }
 
-    private suspend inline fun <reified R : Any> delete(path: String, request: Any): R {
-        val body = request.toJsonString()
-        val response = source.client.newCall(
-            Request.Builder()
-                .url(source.baseUrl + path)
-                .headers(signedHeaders(path, body))
-                .delete(body.toRequestBody(JSON_MEDIA_TYPE))
-                .build(),
-        ).execute()
-        return response.parseAs()
-    }
     private fun signedHeaders(path: String, body: String): Headers {
         val timestamp = System.currentTimeMillis().toString()
         val nonce = buildString(12) {
-            repeat(12) { append(POW_CHARS.random()) }
+            repeat(12) { append(YM_POW_CHARS.random()) }
         }
-        val challenge = sha256("$SALT|${timestamp.toLong() / POW_EPOCH_MS}|${path.take(12)}")
-        val proof = solveProof(challenge, timestamp, nonce)
-        val bodyHash = if (body.isEmpty()) "" else sha256(body)
-        val signature = sha256("$path|$bodyHash|$timestamp|$nonce|$FEAT|$proof|$challenge")
+        val challenge = ymPowChallenge(path, timestamp.toLong() / YM_POW_EPOCH_MS)
+        val proof = ymSolveProof(challenge, timestamp, nonce)
+        val bodyHash = ymBodyHash(body)
+        val signature = ymSignature(path, bodyHash, timestamp, nonce, proof, challenge)
 
         return source.headers.newBuilder()
             .set("Content-Type", "application/json")
             .set("x-ym-ts", timestamp)
             .set("x-ym-nonce", nonce)
             .set("x-ym-pow", proof.toString())
-            .set("x-ym-feat", FEAT)
+            .set("x-ym-feat", YM_FEAT)
             .set("x-ym-sign", signature)
             .build()
-    }
-
-    private fun solveProof(challenge: String, timestamp: String, nonce: String): Int {
-        repeat(POW_MAX_ITERATIONS) { counter ->
-            val digest = sha256("$challenge:$timestamp:$nonce:$FEAT:$counter")
-            if (digest[0] == '0' && digest[1] == '0') return counter
-        }
-        return POW_MAX_ITERATIONS
-    }
-
-    private fun sha256(input: String): String = MessageDigest.getInstance("SHA-256")
-        .digest(input.toByteArray(Charsets.UTF_8))
-        .joinToString("") { "%02x".format(it) }
-
-    private companion object {
-        const val SALT = "ym-cloud_ream-2026_v9-aegis_3c"
-        const val FEAT = "f"
-        const val POW_CHARS = "abcdefghijklmnopqrstuvwxyz0123456789"
-        const val POW_EPOCH_MS = 300_000L
-        const val POW_MAX_ITERATIONS = 4096
     }
 }
