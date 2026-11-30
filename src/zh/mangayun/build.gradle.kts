@@ -3,15 +3,6 @@ import io.github.keiyoushi.gradle.api.ContentWarning
 plugins {
     alias(kei.plugins.extension)
 }
-
-android {
-    defaultConfig {
-        ndk {
-            abiFilters += "arm64-v8a"
-        }
-    }
-}
-
 dependencies {
     implementation(project(":lib:randomua"))
 }

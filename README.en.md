@@ -26,7 +26,6 @@ Search once, browse results from a dozen Chinese manga sites without installing 
 | Multi-site search | One query returns aggregated results from multiple Chinese manga sources |
 | Stable identifiers | Each manga and chapter uses the source site ID plus remote URL — keys stay consistent across refreshes |
 | Signed JSON API | HMAC-SHA256 signed requests, no scraping, no HTML parsing |
-| arm64-only build | Smaller APK, targets modern Android devices |
 | Keiyoushi-based | Built on the standard Mihon extension framework, compatible with any Mihon extension repo |
 
 ## Screenshots
@@ -90,7 +89,7 @@ Reading progress is saved locally by Mihon.
 
 ## Automatic releases
 
-Pushing a `v*` tag triggers a GitHub Actions workflow that builds the arm64 APK with JDK 21, creates a release with the APK and source archive, and keeps only the latest 3 releases.
+Pushing a `v*` tag triggers a GitHub Actions workflow that builds the APK with JDK 21, creates a release with the APK and source archive, and keeps only the latest 3 releases.
 
 ## Contributing
 

@@ -26,7 +26,6 @@
 | 多站聚合搜索 | 输入关键词一次，接口自动聚合多个中文漫画站的搜索结果 |
 | 稳定标识 | 用源站点 ID + 远端 URL 生成唯一标识，刷新不漂移 |
 | 签名 JSON API | 请求通过 HMAC-SHA256 签名，不依赖页面抓取或 HTML 解析 |
-| arm64 专用构建 | 仅编译 arm64-v8a，APK 体积更小 |
 | 基于 Keiyoushi 框架 | 兼容 Mihon 标准扩展仓库机制 |
 
 ## 截图
@@ -90,7 +89,7 @@ APK 输出路径：`src/zh/mangayun/build/outputs/apk/release/`
 
 ## 自动发布
 
-推送 `v*` 标签会触发 GitHub Actions 工作流，使用 JDK 21 构建 arm64 APK，同时打包源码归档，创建 Release，并自动清理仅保留最近 3 个 Release。
+推送 `v*` 标签会触发 GitHub Actions 工作流，使用 JDK 21 构建 APK，同时打包源码归档，创建 Release，并自动清理仅保留最近 3 个 Release。
 
 ## 参与贡献
 
