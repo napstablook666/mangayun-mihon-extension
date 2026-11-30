@@ -34,25 +34,6 @@ internal class MangaYunApi(private val source: MangaYun) {
 
     suspend fun homeSections(): MangaYunHomeSections = get<MangaYunHomeSectionsResponse>("/api/home-sections").data
 
-    suspend fun profile(): MangaYunUser? = get<MangaYunProfileResponse>("/api/user/profile").user
-
-    suspend fun shelf(): List<MangaYunShelfItem> = get<MangaYunShelfResponse>("/api/user/shelf").data
-
-    suspend fun addShelf(item: MangaYunShelfItem) {
-        post<ShelfRequest, Unit>("/api/user/shelf", ShelfRequest(item))
-    }
-
-    suspend fun replaceShelf(items: List<MangaYunShelfItem>) {
-        post<ShelfItemsRequest, Unit>("/api/user/shelf", ShelfItemsRequest(items))
-    }
-
-    suspend fun removeShelf(siteId: String, detailUrl: String) {
-        delete<Unit>("/api/user/shelf", ShelfDeleteRequest(siteId, detailUrl))
-    }
-
-    suspend fun logout() {
-        post<Unit, Unit>("/api/user/logout", Unit)
-    }
     suspend fun details(siteId: String, detailUrl: String): MangaYunDetails = post<DetailsRequest, MangaYunDetailsResponse>(
         "/api/details",
         DetailsRequest(siteId, detailUrl),

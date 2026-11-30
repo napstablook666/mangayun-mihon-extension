@@ -1,0 +1,173 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "D:\\AI\\komikku\\src\\zh\\mangayun",
+  "unit": "src/eu/kanade/tachiyomi/extension/zh/mangayun/core/",
+  "language": "kotlin",
+  "kind": "ffi",
+  "crate_name": "core-rs",
+  "exports": [
+    {
+      "name": "sha256Hex",
+      "file": "src/eu/kanade/tachiyomi/extension/zh/mangayun/core/MangaYunCore.kt",
+      "line": 11,
+      "params": [
+        {
+          "name": "input",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "eu.kanade.tachiyomi.extension.zh.mangayun.MangaYunCoreKt.sha256Hex(String input)"
+    },
+    {
+      "name": "ymPowChallenge",
+      "file": "src/eu/kanade/tachiyomi/extension/zh/mangayun/core/MangaYunCore.kt",
+      "line": 15,
+      "params": [
+        {
+          "name": "path",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "epochMillis",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "long"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "eu.kanade.tachiyomi.extension.zh.mangayun.MangaYunCoreKt.ymPowChallenge(String path, Long epochMillis)"
+    },
+    {
+      "name": "ymSolveProof",
+      "file": "src/eu/kanade/tachiyomi/extension/zh/mangayun/core/MangaYunCore.kt",
+      "line": 17,
+      "params": [
+        {
+          "name": "challenge",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "timestamp",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "nonce",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "int",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "int",
+      "prototype": "eu.kanade.tachiyomi.extension.zh.mangayun.MangaYunCoreKt.ymSolveProof(String challenge, String timestamp, String nonce)"
+    },
+    {
+      "name": "ymBodyHash",
+      "file": "src/eu/kanade/tachiyomi/extension/zh/mangayun/core/MangaYunCore.kt",
+      "line": 25,
+      "params": [
+        {
+          "name": "body",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "eu.kanade.tachiyomi.extension.zh.mangayun.MangaYunCoreKt.ymBodyHash(String body)"
+    },
+    {
+      "name": "ymSignature",
+      "file": "src/eu/kanade/tachiyomi/extension/zh/mangayun/core/MangaYunCore.kt",
+      "line": 27,
+      "params": [
+        {
+          "name": "path",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "bodyHash",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "timestamp",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "nonce",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        },
+        {
+          "name": "proof",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "challenge",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "String"
+        }
+      ],
+      "returns": "string",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "String",
+      "prototype": "eu.kanade.tachiyomi.extension.zh.mangayun.MangaYunCoreKt.ymSignature(String path, String bodyHash, String timestamp, String nonce, Int proof, String challenge)"
+    }
+  ],
+  "classes": [],
+  "js_only": []
+}
