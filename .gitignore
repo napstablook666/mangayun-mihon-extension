@@ -17,3 +17,4 @@ mihon-*.md
 # omt workspace and skill scratch
 .omt3/
 rust-anything-plan.md
+__pycache__/
