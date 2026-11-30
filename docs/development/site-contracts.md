@@ -1,0 +1,55 @@
+# MangaYun Integration Contracts
+
+## Scope and freshness
+
+This document is the Git-tracked home for MangaYun-specific integration facts. The richer local Trellis spec at `.trellis/spec/backend/mangayun-source-contracts.md` is a convenience copy and may be absent from a clean checkout. Last implementation review: 2026-11-19. API/signature details below describe checked-in client behavior and historical observations; they are not a claim that the upstream site was re-verified on that date.
+
+When MangaYun changes, record the observation date, sanitized request/response fixture, and which behavior was rechecked. Confirm a harmless request before changing signing rules. Do not store cookies, account tokens, or personal data in fixtures.
+
+## API and payload boundary
+
+The extension calls:
+
+- `GET /api/sites?v=3`
+- `GET /api/home-sections`
+- `POST /api/search` with `{ "keyword": String }`
+- `POST /api/details` with `{ "siteId": String, "detailUrl": String }`
+- `POST /api/chapter-images` with `{ "siteId": String, "chapterUrl": String }`
+- `GET /api/image?url={sourceUrl}&siteId={siteId}` for the image proxy; this request is unsigned.
+
+Response and key contracts observed during the 2026-10-31 SPA adaptation:
+
+- Home sections are nested under `data`: `{ "data": { "popular": [...], "recent": [...] } }`.
+- Search returns `{ "data": [{ "siteId": String, "siteName": String?, "results": [...], "error": String? }] }`. Keep successful groups when another group reports an error. Result items may include `extra: Map<String, String>`.
+- Details are nested under `data`; fields include `title`, optional author/status/categories/description/cover/source URL, and chapters.
+- Chapter items contain `name`, `url`, `order`, and optional `updatedAt`. Pass chapter `url` through unchanged to `/api/chapter-images`; it may be opaque rather than a web URL.
+- Manga detail URLs use `/m/{base64url(JSON.stringify([siteId, detailUrl]))}`. Continue decoding saved legacy `base64url("siteId\\nurl")` keys.
+- `/api/image` cover URLs must not be wrapped again. Popular/latest endpoints are not paginated: page > 1 is empty with no next page.
+
+## Image host behavior
+
+- Proxy covers through `/api/image` unless the source host is `hamreus.com`, `cdndm5.com`, `ccavbox.com`, `bgm.tv`, or `tuku.cc`.
+- `*.cdndm5.com` image requests use `Referer: https://www.dm5.com/`.
+- `*.hamreus.com` chapter images use `Referer: https://www.manhuagui.com/` (recorded in fix `ef2fb89`, 2026-10-31).
+- Other image hosts use the image host root as Referer.
+
+These are host-specific contracts. Test each special host plus the default path; a successful APK build does not validate image CDN authorization.
+
+## Signed API implementation snapshot
+
+As implemented on 2026-11-10 in `src/zh/mangayun/src/eu/kanade/tachiyomi/extension/zh/mangayun/MangaYunApi.kt`, POST requests send `Content-Type: application/json` and `x-ym-ts`, `x-ym-nonce`, `x-ym-pow`, `x-ym-feat`, `x-ym-sign`. The client derives a five-minute challenge, solves a bounded proof-of-work (4096 attempts), hashes a non-empty body, then hashes the path/body hash/timestamp/nonce/feature/proof/challenge tuple. Exact constants and canonicalization live in source; do not duplicate the secret-like salt or claim this snapshot is the current upstream protocol here.
+
+A 403 should be triaged at the failing boundary before changing code: API signing/proof, DTO/request payload, image host/Referer, or installed APK version. Keep sanitized status/body/host/headers and never include cookies or account tokens. Historical session `01a1c2f6-758c-7419-b7be-1dce69dd42ce` recorded that an initial hand-built signing probe used an empty nonce; reproduce client nonce/timestamp/proof generation before attributing a failure to server behavior.
+
+## Required regression checks
+
+- Verify home-section `data` wrapper; mixed search groups with one error; opaque chapter URL pass-through; invalid manga key behavior.
+- Verify new and legacy manga keys decode to the same source ID and detail URL.
+- Verify cover proxy passthrough and proxy exclusion hosts.
+- Verify DM5, Hamreus, and default Referer mappings.
+- For signing changes, use a deterministic local fixture for canonicalization plus a harmless upstream check; do not infer live compatibility from source inspection alone.
+- Run `JAVA_HOME=<JDK 21> ./gradlew :src:zh:mangayun:assembleDebug` after source changes. For delivery fixes, separately verify Release APK manifest and the version installed in the host app.
+
+## Evidence and maintenance
+
+The local spec `.trellis/spec/backend/mangayun-source-contracts.md` records the implementation-level payload matrix and examples. Update this tracked document first whenever a future agent-workspace cleanup might otherwise erase project-specific findings. Keep screenshots, response fixtures, or logs sanitized and label historical observations separately from a current upstream check.

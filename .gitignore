@@ -10,7 +10,6 @@ signingkey.jks
 .codestable/
 .codegraph/
 .pi/
-.trellis/
 AGENTS.md
 .gitattributes
 derived/
