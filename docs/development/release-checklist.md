@@ -4,7 +4,7 @@
 
 1. Update the extension version once in its build configuration. Build from the exact commit that will receive the tag.
 2. Confirm the version tag is new and points to that commit. Never replace a published tag to repair an artifact.
-3. Build and lint the release APK. The checked-in source-info JSON is generated during `assembleRelease`; never compare against an old build directory before rebuilding.
+3. Build and lint the release APK in GitHub Actions only; never assemble APKs locally. The source-info JSON is generated during the workflow's `assembleRelease`; never compare against an old build directory before that workflow rebuilds it.
 4. Before metadata files or GitHub Release assets are written, require all of these to agree:
    - tag `vX.Y.Z`;
    - generated source-info `versionName == X.Y.Z` and `versionCode`;

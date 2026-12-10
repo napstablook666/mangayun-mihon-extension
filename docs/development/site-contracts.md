@@ -48,7 +48,7 @@ A 403 should be triaged at the failing boundary before changing code: API signin
 - Verify cover proxy passthrough and proxy exclusion hosts.
 - Verify DM5, Hamreus, and default Referer mappings.
 - For signing changes, use a deterministic local fixture for canonicalization plus a harmless upstream check; do not infer live compatibility from source inspection alone.
-- Run `JAVA_HOME=<JDK 21> ./gradlew :src:zh:mangayun:assembleDebug` after source changes. For delivery fixes, separately verify Release APK manifest and the version installed in the host app.
+- APKs are built only by `.github/workflows/release-mangayun.yml` in GitHub Actions. Never run local APK assembly. Local checks may compile Kotlin or run unit tests without packaging an APK; verify the task graph before using a new Gradle test command.
 
 ## Evidence and maintenance
 
