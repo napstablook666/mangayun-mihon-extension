@@ -37,6 +37,17 @@ import okhttp3.Response
 import java.io.IOException
 import java.util.concurrent.TimeUnit
 import kotlin.time.Duration.Companion.seconds
+
+private val communityModes = arrayOf(
+    "聚合搜索",
+    "漫圈广场 · 热门",
+    "漫圈广场 · 最新",
+    "漫圈广场 · 精选",
+    "漫圈广场 · 漫评",
+    "漫圈广场 · 漫单",
+)
+private val communityTabs = arrayOf<String?>(null, "hot", "latest", "featured", "review", "list")
+
 @Source
 abstract class MangaYun : KeiSource() {
 
@@ -92,10 +103,14 @@ abstract class MangaYun : KeiSource() {
     }
 
     private val api = MangaYunApi(this)
+    private val community = MangaYunCommunityPager { tab, mangaTitle, cursor ->
+        api.communityFeed(tab, mangaTitle, cursor)
+    }
 
     override val supportsLatest = true
     override val supportsFilterFetching: Boolean get() = true
 
+    private class CommunityModeFilter : Filter.Select<String>("内容", communityModes, 0)
     private class SiteCheckBox(name: String, val siteId: String, state: Boolean = true) : Filter.CheckBox(name, state)
     override suspend fun fetchFilterData(): JsonElement {
         val sites = api.sites()
@@ -110,25 +125,30 @@ abstract class MangaYun : KeiSource() {
     }
 
     override fun getFilterList(data: JsonElement?): FilterList {
-        if (data == null || data is JsonNull) {
-            return FilterList(listOf(Filter.Header("Tap Search to load sources")))
-        }
-
-        val arr = data.jsonArray
-        if (arr.isEmpty()) return FilterList(listOf(Filter.Header("No sources available")))
+        val arr = data?.takeUnless { it is JsonNull }?.jsonArray
 
         return FilterList(
             buildList {
-                add(Filter.Header("Sources — uncheck to exclude"))
-                arr.forEach { element ->
-                    val obj = element.jsonObject
-                    val siteId = obj["siteId"]!!.jsonPrimitive.content
-                    val siteName = obj["siteName"]?.jsonPrimitive?.content ?: siteId
-                    add(SiteCheckBox(siteName, siteId))
+                add(CommunityModeFilter())
+                when {
+                    arr == null -> add(Filter.Header("搜索后加载来源"))
+
+                    arr.isEmpty() -> add(Filter.Header("暂无可用来源"))
+
+                    else -> {
+                        add(Filter.Header("来源 — 取消勾选以排除"))
+                        arr.forEach { element ->
+                            val obj = element.jsonObject
+                            val siteId = obj["siteId"]!!.jsonPrimitive.content
+                            val siteName = obj["siteName"]?.jsonPrimitive?.content ?: siteId
+                            add(SiteCheckBox(siteName, siteId))
+                        }
+                    }
                 }
             },
         )
     }
+
     override suspend fun getPopularManga(page: Int): MangasPage {
         if (page > 1) return MangasPage(emptyList(), false)
         return MangasPage(api.homeSections().popular.map { it.toSManga() }, false)
@@ -140,26 +160,35 @@ abstract class MangaYun : KeiSource() {
     }
 
     override suspend fun getSearchMangaList(page: Int, query: String, filters: FilterList): MangasPage {
+        val mode = filters.filterIsInstance<CommunityModeFilter>().firstOrNull()?.state ?: 0
+        val communityTab = communityTabs.getOrNull(mode)
+
+        if (communityTab != null) {
+            return getCommunityManga(page, query, communityTab, filters)
+        }
+
         if (page > 1 || query.isBlank()) return MangasPage(emptyList(), false)
 
         val results = api.search(query)
-
-        val siteFilters = filters.filterIsInstance<SiteCheckBox>()
-        val filteredResults = if (siteFilters.isNotEmpty()) {
-            val checkedSiteIds = siteFilters
-                .filter { it.state }
-                .map { it.siteId }
-                .toSet()
-            if (checkedSiteIds.size < siteFilters.size) {
-                results.filter { it.siteId in checkedSiteIds }
-            } else {
-                results
-            }
-        } else {
-            results
-        }
-
+        val siteIds = filters.selectedSiteIds()
+        val filteredResults = if (siteIds == null) results else results.filter { it.siteId in siteIds }
         return MangasPage(filteredResults.map { it.toSManga() }, false)
+    }
+
+    private suspend fun getCommunityManga(
+        page: Int,
+        query: String,
+        tab: String,
+        filters: FilterList,
+    ): MangasPage {
+        val result = community.getPage(page, tab, query.trim().takeIf(String::isNotEmpty), filters.selectedSiteIds())
+        return MangasPage(result.manga.map { it.toSManga() }, result.nextCursor != null)
+    }
+
+    private fun FilterList.selectedSiteIds(): Set<String>? {
+        val siteFilters = filterIsInstance<SiteCheckBox>()
+        val checkedSiteIds = siteFilters.filter { it.state }.map { it.siteId }.toSet()
+        return checkedSiteIds.takeIf { it.size < siteFilters.size }
     }
 
     override suspend fun fetchMangaUpdate(

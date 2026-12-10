@@ -91,3 +91,26 @@ data class MangaYunChapterImagesResponse(val data: MangaYunImages)
 
 @Serializable
 data class MangaYunImages(val images: List<String> = emptyList())
+
+@Serializable
+data class MangaYunCommunityFeedResponse(
+    val ok: Boolean = false,
+    val items: List<MangaYunCommunityPost> = emptyList(),
+    val nextCursor: String? = null,
+)
+
+@Serializable
+data class MangaYunCommunityPost(
+    val mangaCards: List<MangaYunCommunityCard> = emptyList(),
+)
+
+@Serializable
+data class MangaYunCommunityCard(
+    val title: String = "",
+    val detailUrl: String = "",
+    val coverUrl: String? = null,
+    val siteId: String = "",
+    val siteName: String? = null,
+    val oneLiner: String? = null,
+    val vibeTag: String? = null,
+)

@@ -6,6 +6,18 @@ This document is the Git-tracked home for MangaYun-specific integration facts. T
 
 When MangaYun changes, record the observation date, sanitized request/response fixture, and which behavior was rechecked. Confirm a harmless request before changing signing rules. Do not store cookies, account tokens, or personal data in fixtures.
 
+## Community feed contract (observed 2026-12-10)
+
+- `GET /api/community/feed?tab={hot|latest|featured|review|list}&mangaTitle={optional}&cursor={optional}&limit={optional}` returns `{ "ok": Boolean, "items": [...], "nextCursor": String? }`.
+- A post may contain `mangaCards`; card identity is the pair `(siteId, detailUrl)`. Cards also expose `title`, optional `siteName`, `coverUrl`, `vibeTag`, and `oneLiner`. Posts without cards are valid and must not end pagination while `nextCursor` is present.
+- The extension uses the public GET endpoint with the source's normal headers. This is separate from the signed POST API and was rechecked against the public `hot` feed on 2026-12-10; keep `nextCursor` opaque and URL-encode query parameters through `HttpUrl`.
+- Community cards are converted to the existing MangaYun key `[siteId, detailUrl]`, so details and chapter images continue through `/api/details` and `/api/chapter-images` without a second community-specific path.
+- Live API smoke on 2026-12-10 selected the `hipmh` card for `一人之下` from the public `hot` feed. Using the unchanged client signing/canonicalization, `/api/details` returned that title and 825 chapters; passing the first chapter's URL unchanged to `/api/chapter-images` returned 17 image URLs (first host `hip-cf-1.s3imgs.top`). This verifies the upstream API chain; installation and reading in Mihon remain a device check against the GitHub Actions APK.
+- Sanitized `hot` response fixture for the fields consumed by the extension:
+  ```json
+  {"ok":true,"items":[{"id":"post","mangaCards":[{"siteId":"site","siteName":"来源","title":"漫画","detailUrl":"https://example.com/comic#mid=id","coverUrl":"https://example.com/cover.webp","vibeTag":"标签","oneLiner":"推荐语"}]}],"nextCursor":"opaque-cursor"}
+  ```
+
 ## API and payload boundary
 
 The extension calls:

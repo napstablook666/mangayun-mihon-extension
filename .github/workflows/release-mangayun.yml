@@ -28,6 +28,8 @@ jobs:
       - name: Test release metadata and notes
         run: PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s .github/scripts -p 'test_*.py' -v
 
+      - name: Test community feed pagination and mapping
+        run: ./gradlew :src:zh:mangayun:testDebugUnitTest --no-daemon
 
       - name: Restore release signing key
         env:
