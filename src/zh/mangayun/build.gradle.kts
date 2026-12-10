@@ -9,7 +9,7 @@ dependencies {
 
 keiyoushi {
     name = "MangaYun"
-    versionCode = 14
+    versionCode = 15
     contentWarning = ContentWarning.SAFE
     libVersion = "1.6"
 
