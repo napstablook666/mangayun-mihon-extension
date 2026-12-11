@@ -30,7 +30,7 @@ class MangaYunCommunityTest {
         val pager = MangaYunCommunityPager { _, _, _ ->
             feed(card, card, card.copy(siteId = "other"), card.copy(siteId = ""), card.copy(title = " "), card.copy(detailUrl = ""))
         }
-        val page = pager.getPage(1, "hot", null, null)
+        val page = pager.getPage(1, "hot")
         assertEquals(listOf("site", "other"), page.manga.map { it.siteId })
         assertEquals(card.detailUrl, page.manga.first().detailUrl)
         assertEquals(card.coverUrl, page.manga.first().coverUrl)
@@ -51,55 +51,53 @@ class MangaYunCommunityTest {
                 else -> error("Unexpected cursor: $cursor")
             }
         }
-        assertEquals("one", pager.getPage(1, "hot", null, null).manga.single().title)
-        val second = pager.getPage(2, "hot", null, null)
+        assertEquals("one", pager.getPage(1, "hot").manga.single().title)
+        val second = pager.getPage(2, "hot")
         assertEquals("two", second.manga.single().title)
         assertNull(second.nextCursor)
-        assertEquals(second, pager.getPage(2, "hot", null, null))
-        assertTrue(pager.getPage(3, "hot", null, null).manga.isEmpty())
+        assertEquals(second, pager.getPage(2, "hot"))
+        assertTrue(pager.getPage(3, "hot").manga.isEmpty())
         assertEquals(listOf(null, "duplicate", "next"), calls)
     }
 
     @Test
-    fun `empty posts and excluded sources do not hide later matching cards`() = runBlocking {
+    fun `empty posts do not hide later matching cards`() = runBlocking {
         val calls = mutableListOf<Triple<String, String?, String?>>()
         val pager = MangaYunCommunityPager { tab, title, cursor ->
             calls.add(Triple(tab, title, cursor))
             when (cursor) {
-                null -> feed(nextCursor = "excluded")
-                "excluded" -> feed(card("hidden").copy(siteId = "other"), nextCursor = "matching")
-                "matching" -> feed(card("found"), nextCursor = " ")
+                null -> feed(nextCursor = "empty")
+                "empty" -> feed(card("found"), nextCursor = " ")
                 else -> error("Unexpected cursor: $cursor")
             }
         }
-        val result = pager.getPage(1, "review", "漫画 & 标题", setOf("site"))
+        val result = pager.getPage(1, "review", "漫画 & 标题")
         assertEquals("found", result.manga.single().title)
         assertNull(result.manga.single().description)
         assertNull(result.nextCursor)
-        assertEquals(listOf(null, "excluded", "matching"), calls.map { it.third })
+        assertEquals(listOf(null, "empty"), calls.map { it.third })
         assertTrue(calls.all { it.first == "review" && it.second == "漫画 & 标题" })
     }
 
     @Test
-    fun `deselecting every source or using invalid page avoids network requests`() = runBlocking {
+    fun `invalid page avoids network requests`() = runBlocking {
         val pager = MangaYunCommunityPager { _, _, _ -> error("No request expected") }
-        assertTrue(pager.getPage(1, "hot", null, emptySet()).manga.isEmpty())
-        assertTrue(pager.getPage(0, "hot", null, null).manga.isEmpty())
+        assertTrue(pager.getPage(0, "hot").manga.isEmpty())
     }
 
     @Test
-    fun `tab query and site changes rebuild the cursor chain`() = runBlocking {
+    fun `tab and query changes rebuild the cursor chain`() = runBlocking {
         val calls = mutableListOf<Triple<String, String?, String?>>()
         val pager = MangaYunCommunityPager { tab, title, cursor ->
             calls.add(Triple(tab, title, cursor))
             if (cursor == null) feed(card("one"), nextCursor = "next") else feed(card("two"))
         }
-        pager.getPage(1, "hot", null, null)
-        pager.getPage(2, "latest", null, null)
-        pager.getPage(2, "latest", "query", null)
-        pager.getPage(2, "latest", "query", setOf("site"))
-        assertEquals(7, calls.size)
-        assertEquals(listOf(null, null, "next", null, "next", null, "next"), calls.map { it.third })
+        pager.getPage(1, "hot")
+        pager.getPage(2, "latest")
+        pager.getPage(2, "latest", "query")
+        pager.getPage(2, "latest", "query")
+        assertEquals(5, calls.size)
+        assertEquals(listOf(null, null, "next", null, "next"), calls.map { it.third })
     }
 
     @Test
@@ -114,10 +112,10 @@ class MangaYunCommunityTest {
                 feed(card("two"))
             }
         }
-        pager.getPage(1, "featured", null, null)
-        pager.getPage(2, "featured", null, null)
-        assertEquals("one", pager.getPage(1, "featured", null, null).manga.single().title)
-        assertEquals("two", pager.getPage(2, "featured", null, null).manga.single().title)
+        pager.getPage(1, "featured")
+        pager.getPage(2, "featured")
+        assertEquals("one", pager.getPage(1, "featured").manga.single().title)
+        assertEquals("two", pager.getPage(2, "featured").manga.single().title)
         assertEquals(2, generation)
     }
 
@@ -128,7 +126,7 @@ class MangaYunCommunityTest {
             calls.add(cursor)
             feed(nextCursor = "same")
         }
-        val failure = runCatching { pager.getPage(1, "hot", null, null) }.exceptionOrNull()
+        val failure = runCatching { pager.getPage(1, "hot") }.exceptionOrNull()
         assertTrue(failure is IllegalStateException)
         assertEquals(listOf(null, "same"), calls)
     }

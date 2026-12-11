@@ -8,6 +8,7 @@ When MangaYun changes, record the observation date, sanitized request/response f
 
 ## Community feed contract (observed 2026-12-10)
 
+- Extension browsing behavior from 1.6.17: the default/popular entry uses `tab=hot`, and latest uses `tab=latest`. An empty search selects `hot|featured|review|list`; a non-blank query always uses the existing all-site `/api/search`, regardless of that selection. The old result-only source checkboxes are removed.
 - `GET /api/community/feed?tab={hot|latest|featured|review|list}&mangaTitle={optional}&cursor={optional}&limit={optional}` returns `{ "ok": Boolean, "items": [...], "nextCursor": String? }`.
 - A post may contain `mangaCards`; card identity is the pair `(siteId, detailUrl)`. Cards also expose `title`, optional `siteName`, `coverUrl`, `vibeTag`, and `oneLiner`. Posts without cards are valid and must not end pagination while `nextCursor` is present.
 - The extension uses the public GET endpoint with the source's normal headers. This is separate from the signed POST API and was rechecked against the public `hot` feed on 2026-12-10; keep `nextCursor` opaque and URL-encode query parameters through `HttpUrl`.
@@ -20,14 +21,14 @@ When MangaYun changes, record the observation date, sanitized request/response f
 
 ## API and payload boundary
 
-The extension calls:
+The current browse/search/detail paths use the community GET endpoint above and these endpoints:
 
-- `GET /api/sites?v=3`
-- `GET /api/home-sections`
 - `POST /api/search` with `{ "keyword": String }`
 - `POST /api/details` with `{ "siteId": String, "detailUrl": String }`
 - `POST /api/chapter-images` with `{ "siteId": String, "chapterUrl": String }`
 - `GET /api/image?url={sourceUrl}&siteId={siteId}` for the image proxy; this request is unsigned.
+
+`GET /api/sites?v=3` and `GET /api/home-sections` remain historical client API helpers; the default browse and filter UI no longer call them from 1.6.17.
 
 Response and key contracts observed during the 2026-10-31 SPA adaptation:
 
@@ -36,7 +37,7 @@ Response and key contracts observed during the 2026-10-31 SPA adaptation:
 - Details are nested under `data`; fields include `title`, optional author/status/categories/description/cover/source URL, and chapters.
 - Chapter items contain `name`, `url`, `order`, and optional `updatedAt`. Pass chapter `url` through unchanged to `/api/chapter-images`; it may be opaque rather than a web URL.
 - Manga detail URLs use `/m/{base64url(JSON.stringify([siteId, detailUrl]))}`. Continue decoding saved legacy `base64url("siteId\\nurl")` keys.
-- `/api/image` cover URLs must not be wrapped again. Popular/latest endpoints are not paginated: page > 1 is empty with no next page.
+- `/api/image` cover URLs must not be wrapped again. The historical `/api/home-sections` response is a single page; since 1.6.17, the extension's popular/latest entry points use the cursor-paginated community feed instead.
 
 ## Image host behavior
 

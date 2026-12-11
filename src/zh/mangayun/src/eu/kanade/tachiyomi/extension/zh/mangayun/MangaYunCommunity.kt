@@ -11,18 +11,18 @@ internal data class MangaYunCommunityPage(
 internal class MangaYunCommunityPager(
     private val fetchFeed: suspend (String, String?, String?) -> MangaYunCommunityFeedResponse,
 ) {
-    private data class Search(val tab: String, val mangaTitle: String?, val siteIds: Set<String>?)
+    private data class Search(val tab: String, val mangaTitle: String?)
 
     private val mutex = Mutex()
     private var search: Search? = null
     private val pages = mutableListOf<MangaYunCommunityPage>()
 
-    suspend fun getPage(page: Int, tab: String, mangaTitle: String?, siteIds: Set<String>?): MangaYunCommunityPage = mutex.withLock {
-        if (page < 1 || siteIds?.isEmpty() == true) {
+    suspend fun getPage(page: Int, tab: String, mangaTitle: String? = null): MangaYunCommunityPage = mutex.withLock {
+        if (page < 1) {
             return@withLock MangaYunCommunityPage(emptyList())
         }
 
-        val currentSearch = Search(tab, mangaTitle, siteIds)
+        val currentSearch = Search(tab, mangaTitle)
         if (page == 1 || search != currentSearch) {
             search = currentSearch
             pages.clear()
@@ -37,13 +37,12 @@ internal class MangaYunCommunityPager(
             val seen = pages.flatMap { it.manga }.map { it.siteId to it.detailUrl }.toMutableSet()
             val results = mutableListOf<MangaYunSearch>()
             val requestedCursors = mutableSetOf<String?>()
-            // Chat posts and excluded or repeated cards must not end Mihon's pagination early.
+            // Chat posts and repeated cards must not end Mihon's pagination early.
             do {
                 check(requestedCursors.add(cursor)) { "Community feed repeated pagination cursor" }
                 val feed = fetchFeed(tab, mangaTitle, cursor)
                 feed.items.flatMap { it.mangaCards }
                     .filter { it.title.isNotBlank() && it.detailUrl.isNotBlank() && it.siteId.isNotBlank() }
-                    .filter { siteIds == null || it.siteId in siteIds }
                     .filter { seen.add(it.siteId to it.detailUrl) }
                     .mapTo(results) { it.toSearchResult() }
                 cursor = feed.nextCursor?.takeIf(String::isNotBlank)
