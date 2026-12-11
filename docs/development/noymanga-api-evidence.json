@@ -1,0 +1,47 @@
+{
+  "observed_at": "2026-12-11",
+  "sanitized": true,
+  "source": "live API observation; credentials and cookie values omitted",
+  "login": {
+    "http_status": 200,
+    "business_status": "ok",
+    "session_cookie": {
+      "name": "NOY_SESSION",
+      "present": true,
+      "value_recorded": false
+    }
+  },
+  "catalog": {
+    "popular": {
+      "count": 20
+    },
+    "latest": {
+      "count": 20
+    },
+    "search": {
+      "query": "sanitized sample",
+      "count": 15
+    }
+  },
+  "book": {
+    "id": 50534,
+    "mode": 1,
+    "chapter_count": 2,
+    "chapter_id": 417575
+  },
+  "reader": {
+    "book_id": 50534,
+    "chapter_id": 417575,
+    "page_count": 39,
+    "image": {
+      "http_status": 200,
+      "content_type": "image/webp"
+    }
+  },
+  "check_in": {
+    "record_http_status": 200,
+    "record_business_status": "200",
+    "today": true,
+    "sign_requests": 0
+  }
+}
