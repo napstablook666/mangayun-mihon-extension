@@ -2,30 +2,26 @@
 
 ## Before creating a version tag
 
-1. Update the extension version once in its build configuration. Build from the exact commit that will receive the tag.
-2. Confirm the version tag is new and points to that commit. Never replace a published tag to repair an artifact.
-3. Build and lint the release APK in GitHub Actions only; never assemble APKs locally. The source-info JSON is generated during the workflow's `assembleRelease`; never compare against an old build directory before that workflow rebuilds it.
-4. Before metadata files or GitHub Release assets are written, require all of these to agree:
-   - tag `vX.Y.Z`;
-   - generated source-info `versionName == X.Y.Z` and `versionCode`;
-   - APK filename `tachiyomi-<module>-vX.Y.Z.apk`;
-   - APK manifest package name, version code and version name from `aapt dump badging`;
-   - generated repo metadata and legacy index refer to that APK and same source-info.
-5. A failed check stops publication before `repo.json`, `index.min.json`, or Release API mutations. Diagnose and rebuild from the intended commit; do not manually rename an old APK to satisfy the check.
-6. Test release-note generation for scoped Conventional Commit subjects, no matching categories, no previous tag, and empty commit range. Ensure checkout fetches tags and enough history for the comparison.
-7. Run `:src:zh:mangayun:testDebugUnitTest :src:zh:mangayun:spotlessKotlinCheck --no-daemon`, then `py -3 .github/scripts/check-community-tests.py` locally (use `python` in Actions). Require a non-empty JUnit suite with no failed, errored, or skipped cases; `NO-SOURCE`, `SKIPPED`, and a dry-run task graph are not executed-test evidence.
+1. Update only the version of the extension being released. MangaYun uses `vX.Y.Z`; NoyManga uses `noymanga-vX.Y.Z`. The other extension keeps its own version.
+2. Confirm the tag is new and points to the reviewed commit. A failed or draft run may resume the same tag; a published tag and release are immutable. Never move a published tag to repair an artifact.
+3. Build and sign both release APKs in GitHub Actions only. The workflow uses the existing release keystore and verifies each APK’s package, version code, version name, and certificate fingerprint. Never assemble release APKs locally.
+4. Before publishing, compare the generated source-info and APK manifest for each extension. Require both packages, both independently versioned APKs, matching `repo.json` and `index.min.json`, valid raster icon URLs, and no version downgrade or package removal relative to the previous live repository.
+5. The repository `signingKey` must match the SHA-256 certificate fingerprint on both official APKs. The tracked verifier pins the certificate established by the released MangaYun APK; a metadata value that disagrees with the APK must not be treated as the signing identity.
+6. Generate release notes from the previous supported repository release (`vX.Y.Z` or `noymanga-vX.Y.Z`) and list both extension versions in the combined snapshot. Ensure checkout fetches all tags and history needed for that comparison.
+7. Stage the complete snapshot and verify it before any Release mutation. Upload to a draft, download it again, verify every APK and metadata file, then promote it as latest. A failed staging or uploaded-asset check must stop before promotion.
 
 ## After publishing
 
-1. Record the version tag, resolved commit, successful tag-triggered workflow run URL, and downloaded Release asset name together. A `main` push uploads an Actions artifact but skips repository metadata and GitHub Release publication; it is not an extension-store update.
-2. Inspect Release notes and all required asset names; download or query repository indexes and verify the embedded version and APK URL.
-3. Install the exact Release APK on a test device and record the extension version shown by the host app before testing the reported behavior. For user-visible changes, start from the reported/default entry path and verify the actual screen and result; a passing API/unit test, green build, or available filter option alone does not establish that users can find or use the feature. Mark the issue resolved only against the installed target version.
-4. For site regressions, identify which boundary failed (API signing/DTO, details/chapter API, image host/Referer, or installed artifact). Preserve sanitized status, response body, request host and relevant headers; exclude cookies and account tokens.
-5. On repair, repeat build, publication asset, and installed-version checks. Mark resolved only after the originally reported scenario succeeds on that version.
+1. Record the tag, commit, successful tag-triggered workflow run, and both APK asset names together. A `main` push or the `noymanga-preview-apk` artifact does not update the official repository.
+2. Verify the stable `repo.json` and `index.min.json` URLs. They must contain exactly MangaYun and NoyManga with independently correct versions and APK URLs. Download both APKs and confirm package, version, and signer match the metadata; confirm both PNG icon URLs return valid PNGs.
+3. Confirm the promotion points `releases/latest` at the complete snapshot. If live verification fails, restore the previous latest Release and preserve all published tags and history.
+4. For an installed-device check, install the exact official APK from the verified Release and record the host’s displayed extension version. A preview APK may be debug-signed; uninstall it before installing the official release once.
+5. For site regressions, identify which boundary failed (API signing/DTO, detail/chapter API, image host/Referer, or installed artifact). Preserve sanitized status, response body, request host and relevant headers; exclude cookies and account tokens.
+6. After a repair, repeat build, staged/uploaded asset, live URL, and installed-version checks as applicable. Resolve only the behavior verified against the target release.
 
 ## Rollback and destructive changes
 
-- Do not force-push, move an existing release tag, or silently replace an established version. Stop and report if the expected tag/Release already exists unexpectedly.
-- Prefer a corrective version with a new tag. Keep the previous known-good artifact available until replacement verification completes.
-- Pruning releases/tags is destructive: list exact candidates and verify retention policy before deletion. A cleanup error may be non-fatal only if publication succeeded and the retained versions are checked separately.
-- Keep machine-local AI state ignored, but preserve reusable project contracts and release procedures in Git-tracked `docs/`.
+- Keep historical Releases and tags for updates and rollback. Do not prune old releases by a fixed global count across both extension families.
+- Never force-push, move a published tag, or replace a published Release. Use a new version for corrections.
+- Keep the previous known-good Release available until the new stable URLs verify; restore the previous latest pointer if promotion validation fails.
+- Keep machine-local AI state ignored, but preserve reusable project contracts and release procedures in tracked `docs/`.
