@@ -22,6 +22,7 @@ def load_script(name: str, filename: str):
 
 generate_repo = load_script("generate_repo", "generate-repo.py")
 release_notes = load_script("release_notes", "release-notes.py")
+community_tests = load_script("community_tests", "check-community-tests.py")
 
 
 class ReleaseMetadataTests(unittest.TestCase):
@@ -122,6 +123,47 @@ class ReleaseNotesTests(unittest.TestCase):
         self.assertIsNone(previous)
         self.assertEqual(commits, [])
         self.assertEqual(run.call_count, 2)
+
+
+class CommunityTestReportTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.report = Path(self.temp.name) / "TEST-community.xml"
+
+    def write_report(self, cases: str) -> None:
+        self.report.write_text(
+            f'<testsuite name="{community_tests.SUITE}">{cases}</testsuite>',
+            encoding="utf-8",
+        )
+
+    def test_passing_report_counts_executed_cases(self) -> None:
+        self.write_report('<testcase name="mapping"/><testcase name="pagination"/>')
+        self.assertEqual(community_tests.validate_report(self.report), 2)
+
+    def test_missing_or_malformed_report_fails(self) -> None:
+        with self.assertRaises(FileNotFoundError):
+            community_tests.validate_report(self.report)
+        self.report.write_text("not XML", encoding="utf-8")
+        with self.assertRaises(community_tests.ElementTree.ParseError):
+            community_tests.validate_report(self.report)
+
+    def test_empty_report_fails_instead_of_accepting_no_source(self) -> None:
+        self.write_report("")
+        with self.assertRaisesRegex(ValueError, "did not execute"):
+            community_tests.validate_report(self.report)
+
+    def test_wrong_suite_fails(self) -> None:
+        self.report.write_text('<testsuite name="OtherTest"><testcase/></testsuite>', encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "expected the MangaYunCommunityTest"):
+            community_tests.validate_report(self.report)
+
+    def test_failed_error_and_skipped_cases_fail(self) -> None:
+        for outcome in ("failure", "error", "skipped"):
+            with self.subTest(outcome=outcome):
+                self.write_report(f'<testcase name="mapping"><{outcome}/></testcase>')
+                with self.assertRaisesRegex(ValueError, outcome):
+                    community_tests.validate_report(self.report)
 
 
 if __name__ == "__main__":

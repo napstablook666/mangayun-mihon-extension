@@ -29,7 +29,9 @@ jobs:
         run: PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s .github/scripts -p 'test_*.py' -v
 
       - name: Test community feed pagination and mapping
-        run: ./gradlew :src:zh:mangayun:testDebugUnitTest --no-daemon
+        run: |
+          ./gradlew :src:zh:mangayun:testDebugUnitTest :src:zh:mangayun:spotlessKotlinCheck --no-daemon
+          PYTHONDONTWRITEBYTECODE=1 python .github/scripts/check-community-tests.py
 
       - name: Restore release signing key
         env:
