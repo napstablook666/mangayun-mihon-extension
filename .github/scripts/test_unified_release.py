@@ -225,6 +225,7 @@ class UnifiedWorkflowContractTests(unittest.TestCase):
         self.assertIn(":src:zh:mangayun:lintRelease", self.publisher)
         self.assertIn(":src:zh:noymanga:lintRelease", self.publisher)
         self.assertIn("cancel-in-progress: false", self.publisher)
+        self.assertIn("queue: max", self.publisher)
         self.assertIn("if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')", self.publisher)
 
     def test_signing_and_previous_repository_gates_precede_publication(self) -> None:

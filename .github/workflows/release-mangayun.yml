@@ -28,6 +28,7 @@ permissions:
 concurrency:
   group: official-extension-repository
   cancel-in-progress: false
+  queue: max
 
 jobs:
   checks:
