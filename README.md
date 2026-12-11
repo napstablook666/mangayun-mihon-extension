@@ -4,7 +4,7 @@
 
 <h1 align="center">MangaYun</h1>
 
-<p align="center">通过签名云 API 聚合多个中文漫画站的 Mihon 扩展。</p>
+<p align="center">一个 Mihon 扩展仓库，提供 MangaYun 多站聚合与 NoyManga 独立来源。</p>
 
 <p align="center">
   <a href="./README.en.md">English</a> | <a href="./README.md">简体中文</a>
@@ -19,6 +19,8 @@
 
 搜一次，翻十几个中文漫画站的结果，不用每个站单独装一个扩展。MangaYun 把云漫的聚合接口封装成标准 Mihon 扩展——请求走 HMAC-SHA256 签名，响应是 JSON，每本漫画和每个章节用源站 ID 加远端 URL 生成稳定标识，刷新不会漂移。
 
+本仓库还发布独立的 NoyManga 来源。Mihon 添加下方仓库地址后，可分别安装 MangaYun 和 NoyManga；两款扩展独立维护版本，但每次正式发布都会同时更新仓库索引。NoyManga 的使用与签到说明见[开发文档](./docs/development/noymanga.md)。
+
 ## 亮点
 
 | 亮点 | 说明 |
@@ -26,6 +28,8 @@
 | 多站聚合搜索 | 输入关键词一次，接口自动聚合多个中文漫画站的搜索结果 |
 | 稳定标识 | 用源站点 ID + 远端 URL 生成唯一标识，刷新不漂移 |
 | 签名 JSON API | 请求通过 HMAC-SHA256 签名，不依赖页面抓取或 HTML 解析 |
+| 独立漫画来源 | NoyManga 提供热门、最新、搜索、章节阅读和使用时自动签到 |
+| 单一仓库管理 | 两款扩展使用同一 Mihon 仓库地址，各自更新版本 |
 | 基于 Keiyoushi 框架 | 兼容 Mihon 标准扩展仓库机制 |
 
 ## 截图
@@ -63,33 +67,32 @@ Mihon 也接受 Keiyoushi 风格的 `index.min.json` 入口，同目录会自动
 https://github.com/napstablook666/mangayun-mihon-extension/releases/latest/download/index.min.json
 ```
 
-然后在扩展列表中找到 **MangaYun** 并安装。
+在扩展列表中按需安装 **MangaYun** 和 **NoyManga**。已有 MangaYun 仓库的用户刷新列表即可，无需再添加地址。
 
-### 从源码构建
+### 开发检查
 
-**环境要求：** JDK 21、Android SDK。
+使用 JDK 21 和 Android SDK；本地只运行非 APK 检查：
 
 ```bash
-./gradlew :src:zh:mangayun:lintRelease :src:zh:mangayun:assembleRelease --no-daemon
+./gradlew :src:zh:mangayun:testDebugUnitTest :src:zh:noymanga:testDebugUnitTest --no-daemon
 ```
 
-APK 输出路径：`src/zh/mangayun/build/outputs/apk/release/`
+APK 统一由 GitHub Actions 构建和签名。开发预览从 `noymanga-preview-apk` artifact 下载，不用于仓库正式更新。
 
-当前版本：`1.6.7`（见 `src/zh/mangayun/build.gradle.kts`）。
+MangaYun 与 NoyManga 的版本分别由 `src/zh/mangayun/build.gradle.kts` 和 `src/zh/noymanga/build.gradle.kts` 管理。
 
 ## 使用
 
-1. 在 Mihon 中打开 **扩展**
-2. 点击 **MangaYun**
-3. 在搜索栏输入漫画名称
-4. 浏览聚合结果——每条会标注来源站点
-5. 点击结果查看详情和章节
+- **MangaYun：** 在扩展列表安装后即可搜索漫画，浏览聚合结果并查看详情与章节；阅读进度由 Mihon 本地保存。
+- **NoyManga：** 在来源设置填写站点账号和密码，然后浏览热门、最新或搜索。默认开启「使用时自动签到」，签到只在使用来源时检查，不会在应用关闭时后台运行。详见 [NoyManga 使用说明](./docs/development/noymanga.md)。
 
-阅读进度由 Mihon 本地保存。
+正式版沿用 MangaYun 的发布证书，现有正式版 MangaYun 可直接更新。手动安装过 NoyManga 调试签名预览 APK 的用户，需要先卸载预览版，再从此仓库安装正式版一次。
 
 ## 自动发布
 
-推送 `v*` 标签会触发 GitHub Actions 工作流，使用 JDK 21 构建 APK，同时打包源码归档，创建 Release，并自动清理仅保留最近 3 个 Release。
+推送 MangaYun 的 `vX.Y.Z` 标签或 NoyManga 的 `noymanga-vX.Y.Z` 标签，会触发同一 GitHub Actions 发布流程。每次正式 Release 都包含两款扩展各自版本的 APK、源码归档和双插件索引；保留已有 Release 以支持安装、更新和回滚。
+
+发布先校验两款 APK 的包名、版本和原有正式证书，再上传草稿并验证全部资产，最后切换为最新 Release。切换后的仓库链接也会验证；失败时恢复先前最新 Release。完整步骤见[发布检查清单](./docs/development/release-checklist.md)。
 
 ## 参与贡献
 
@@ -99,7 +102,7 @@ APK 输出路径：`src/zh/mangayun/build/outputs/apk/release/`
 
 ## 源码
 
-扩展源码位于 `src/zh/mangayun/`。本项目基于 [Keiyoushi extensions-source](https://github.com/keiyoushi/extensions-source) 框架开发。
+MangaYun 源码位于 `src/zh/mangayun/`，NoyManga 源码位于 `src/zh/noymanga/`。本项目基于 [Keiyoushi extensions-source](https://github.com/keiyoushi/extensions-source) 框架开发。
 
 ## 许可
 

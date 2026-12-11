@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-import subprocess
 import unittest
 from pathlib import Path
 
@@ -36,7 +35,7 @@ class NoyMangaWorkflowContractTests(unittest.TestCase):
             workflow,
         )
         self.assertIn("actions/upload-artifact@v4", workflow)
-        self.assertIn("name: noymanga-release-apk", workflow)
+        self.assertIn("name: noymanga-preview-apk", workflow)
         self.assertIn(
             "path: src/zh/noymanga/build/outputs/apk/release/*.apk",
             workflow,
@@ -57,20 +56,14 @@ class NoyMangaWorkflowContractTests(unittest.TestCase):
             self.assertNotIn(forbidden, workflow)
         self.assertIn("permissions:\n  contents: read", workflow)
 
-    def test_mangayun_workflow_stays_separate_and_unmodified(self) -> None:
-        mangayun = MANGAYUN_WORKFLOW.read_text(encoding="utf-8")
-        self.assertNotIn("noymanga", mangayun.lower())
-
-        git = ROOT / ".git"
-        if git.exists():
-            changed = subprocess.run(
-                ["git", "diff", "HEAD", "--", ".github/workflows/release-mangayun.yml"],
-                cwd=ROOT,
-                check=True,
-                capture_output=True,
-                text=True,
-            )
-            self.assertEqual("", changed.stdout.strip())
+    def test_official_publisher_builds_both_while_preview_has_no_signing_secrets(self) -> None:
+        publisher = MANGAYUN_WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn(':src:zh:mangayun:assembleRelease', publisher)
+        self.assertIn(':src:zh:noymanga:assembleRelease', publisher)
+        self.assertIn('"noymanga-v*"', publisher)
+        preview = WORKFLOW.read_text(encoding="utf-8")
+        self.assertNotIn('secrets.', preview)
+        self.assertNotIn('signingkey.jks', preview)
 
     def test_dated_sanitized_live_evidence_contains_required_observations(self) -> None:
         evidence_text = EVIDENCE.read_text(encoding="utf-8")

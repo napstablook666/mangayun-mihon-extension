@@ -1,4 +1,4 @@
-name: Release MangaYun
+name: Release extension repository
 
 on:
   push:
@@ -6,32 +6,84 @@ on:
       - main
     tags:
       - "v*"
+      - "noymanga-v*"
+  pull_request:
+    paths:
+      - ".github/scripts/**"
+      - ".github/workflows/release-mangayun.yml"
+      - "src/zh/mangayun/**"
+      - "src/zh/noymanga/**"
+      - "README*.md"
+      - "docs/development/**"
+      - "gradle/**"
+      - "settings.gradle.kts"
+      - "build.gradle.kts"
+      - "gradle.properties"
+      - "gradlew"
+      - "gradlew.bat"
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: official-extension-repository
+  cancel-in-progress: false
 
 jobs:
-  release:
+  checks:
     runs-on: ubuntu-latest
     steps:
       - name: Check out
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Test release metadata and notes
+        run: PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s .github/scripts -p 'test_*.py' -v
+      - name: Test and lint both extensions
+        run: |
+          ./gradlew :src:zh:mangayun:testDebugUnitTest :src:zh:mangayun:spotlessKotlinCheck :src:zh:mangayun:lintRelease :src:zh:noymanga:testDebugUnitTest :src:zh:noymanga:spotlessKotlinCheck :src:zh:noymanga:lintRelease --no-daemon
+          PYTHONDONTWRITEBYTECODE=1 python .github/scripts/check-community-tests.py
 
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
+    needs: checks
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "21"
 
-      - name: Test release metadata and notes
-        run: PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s .github/scripts -p 'test_*.py' -v
-
-      - name: Test community feed pagination and mapping
+      - name: Guard published tags and capture previous latest
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
         run: |
-          ./gradlew :src:zh:mangayun:testDebugUnitTest :src:zh:mangayun:spotlessKotlinCheck --no-daemon
-          PYTHONDONTWRITEBYTECODE=1 python .github/scripts/check-community-tests.py
+          set -euo pipefail
+          if gh api "repos/$GITHUB_REPOSITORY/releases/tags/$GITHUB_REF_NAME" > existing-release.json 2> release-query.err; then
+            test "$(jq -r '.draft' existing-release.json)" = true || { echo 'Published releases are immutable; use a new version tag.' >&2; exit 1; }
+          elif ! grep -q 'HTTP 404' release-query.err; then
+            cat release-query.err >&2
+            exit 1
+          fi
+          previous_tag="$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq '.tag_name')"
+          echo "PREVIOUS_TAG=$previous_tag" >> "$GITHUB_ENV"
+          mkdir previous
+          gh release download "$previous_tag" --pattern repo.json --dir previous
+          test -s previous/repo.json
 
       - name: Restore release signing key
         env:
@@ -41,74 +93,88 @@ jobs:
           test -n "$SIGNING_KEYSTORE_BASE64"
           printf '%s' "$SIGNING_KEYSTORE_BASE64" | base64 --decode > signingkey.jks
           chmod 600 signingkey.jks
-      - name: Build release APK
+      - name: Build both official APKs
         env:
           KEY_STORE_PASSWORD: ${{ secrets.KEY_STORE_PASSWORD }}
           ALIAS: ${{ secrets.ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: ./gradlew :src:zh:mangayun:lintRelease :src:zh:mangayun:assembleRelease --no-daemon
+        run: ./gradlew :src:zh:mangayun:assembleRelease :src:zh:noymanga:assembleRelease --no-daemon
 
-      - name: Upload APK artifact
-        if: github.ref == 'refs/heads/main'
-        uses: actions/upload-artifact@v4
-        with:
-          name: mangayun-release-apk
-          path: src/zh/mangayun/build/outputs/apk/release/*.apk
 
-      - name: Package source archive
-        shell: bash
-        run: |
-          git archive --format=zip --output=source.zip HEAD
-          test -s source.zip
-
-      - name: Generate extension repository metadata
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Stage and verify complete repository snapshot
+        if: startsWith(github.ref, 'refs/tags/')
         shell: bash
         run: |
           set -euo pipefail
-          apk="$(find src/zh/mangayun/build/outputs/apk/release -maxdepth 1 -type f -name '*.apk' -print -quit)"
-          test -n "$apk"
+          mkdir -p staged
+          cp src/zh/mangayun/build/outputs/apk/release/*.apk staged/
+          cp src/zh/noymanga/build/outputs/apk/release/*.apk staged/
+          test "$(find staged -name '*.apk' | wc -l)" -eq 2
+          git archive --format=zip --output=staged/source.zip HEAD
           apksigner="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner -print | sort -V | tail -n1)"
-          test -n "$apksigner"
           aapt="$(find "$ANDROID_HOME/build-tools" -type f -name aapt -print | sort -V | tail -n1)"
-          test -n "$aapt"
-          signing_key="$($apksigner verify --print-certs "$apk" 2>&1 | awk '/SHA-256 digest:/ {print tolower($NF); exit}')"
-          [[ "$signing_key" =~ ^[0-9a-f]{64}$ ]]
+          test -n "$apksigner" && test -n "$aapt"
+          echo "APKSIGNER=$apksigner" >> "$GITHUB_ENV"
+          echo "AAPT=$aapt" >> "$GITHUB_ENV"
+          signing_key="$(python -c 'import runpy; print(runpy.run_path(".github/scripts/verify-repo.py")["EXPECTED_SIGNING_KEY"])')"
           python .github/scripts/generate-repo.py \
             --source-info src/zh/mangayun/build/keiyoushi-source-info.json \
-            --apk "$apk" \
-            --aapt "$aapt" \
-            --tag "$GITHUB_REF_NAME" \
-            --repository "$GITHUB_REPOSITORY" \
-            --signing-key "$signing_key" \
-            --output repo.json \
-            --legacy-index index.min.json
-      - name: Publish release and retain latest three
-        if: startsWith(github.ref, 'refs/tags/v')
-        env:
-          GH_TOKEN: ${{ github.token }}
+            --apk "$(find staged -name 'tachiyomi-zh.mangayun-*.apk' -print -quit)" \
+            --source-info src/zh/noymanga/build/keiyoushi-source-info.json \
+            --apk "$(find staged -name 'tachiyomi-zh.noymanga-*.apk' -print -quit)" \
+            --aapt "$aapt" --tag "$GITHUB_REF_NAME" --repository "$GITHUB_REPOSITORY" \
+            --signing-key "$signing_key" --previous-repository previous/repo.json \
+            --output staged/repo.json --legacy-index staged/index.min.json
+          python .github/scripts/verify-repo.py --staged-dir staged \
+            --aapt "$aapt" --apksigner "$apksigner" --evidence-dir evidence/staged
+          python .github/scripts/release-notes.py "$GITHUB_REF_NAME" \
+            --source-info src/zh/mangayun/build/keiyoushi-source-info.json \
+            --source-info src/zh/noymanga/build/keiyoushi-source-info.json > release-notes.md
+
+      - name: Upload draft and verify uploaded assets
+        if: startsWith(github.ref, 'refs/tags/')
         shell: bash
         run: |
           set -euo pipefail
-          apk="$(find src/zh/mangayun/build/outputs/apk/release -maxdepth 1 -type f -name '*.apk' -print -quit)"
-          test -n "$apk"
-          tag="${GITHUB_REF_NAME}"
-          if [ "$tag" = "v1.6.11" ]; then
-            notes="## MangaYun 1.6.11\n\n### 更新内容\n\n- 修复 Hamreus 章节图片 Referer，缓解图片加载 HTTP 403。\n- 保持 MangaYun 详情、章节和签名接口兼容。"
-          elif [ "$tag" = "v1.6.10" ]; then
-            notes="## MangaYun 1.6.10\n\n### 更新内容\n\n- 适配 mangayun.com 当前新版 SPA 接口。\n- 新增热门和最新漫画列表。\n- 修复封面加载，支持 MangaYun 图片代理。\n- 修复 DM5 图片 Referer，提升封面和章节图片加载成功率。\n- 适配新版 /m/<key> 漫画详情路由。\n- 兼容新版 JSON key，同时保留旧版 key 解析。\n- 补齐搜索站点错误、额外字段和章节更新时间字段。\n- 保持现有签名算法和章节图片接口兼容。"
+          tag="$GITHUB_REF_NAME"
+          if gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" > existing-release.json 2> release-query.err; then
+            test "$(jq -r '.draft' existing-release.json)" = true || { echo 'Published releases are immutable.' >&2; exit 1; }
+          elif grep -q 'HTTP 404' release-query.err; then
+            gh release create "$tag" --verify-tag --draft --title "$tag" --notes-file release-notes.md
           else
-            notes="$(python .github/scripts/release-notes.py "$tag")"
+            cat release-query.err >&2
+            exit 1
           fi
-          if gh release view "$tag" >/dev/null 2>&1; then
-            old_apk="$(gh release view "$tag" --json assets --jq '.assets[].name | select(endswith(".apk"))' | head -n1 || true)"
-            [ -z "$old_apk" ] || gh release delete-asset "$tag" "$old_apk" --yes
-            gh release upload "$tag" "$apk" source.zip repo.json index.min.json --clobber
-            gh release edit "$tag" --title "$tag" --notes "$(echo -e "$notes")"
-          else
-            gh release create "$tag" "$apk" source.zip repo.json index.min.json --title "$tag" --notes "$(echo -e "$notes")"
+          gh release upload "$tag" staged/*.apk staged/source.zip staged/repo.json staged/index.min.json --clobber
+          gh release edit "$tag" --notes-file release-notes.md
+          gh release download "$tag" --dir uploaded
+          test -s uploaded/source.zip
+          test "$(find uploaded -name '*.apk' | wc -l)" -eq 2
+          python .github/scripts/verify-repo.py --staged-dir uploaded \
+            --aapt "$AAPT" --apksigner "$APKSIGNER" --evidence-dir evidence/uploaded
+
+      - name: Promote verified draft and verify stable links
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release edit "$GITHUB_REF_NAME" --draft=false --latest
+          if ! python .github/scripts/verify-repo.py \
+            --repository-url "https://github.com/$GITHUB_REPOSITORY/releases/latest/download/repo.json" \
+            --legacy-index-url "https://github.com/$GITHUB_REPOSITORY/releases/latest/download/index.min.json" \
+            --aapt "$AAPT" --apksigner "$APKSIGNER" --evidence-dir evidence/live; then
+            gh release edit "$PREVIOUS_TAG" --latest
+            echo "Post-promotion verification failed; restored latest to $PREVIOUS_TAG." >&2
+            exit 1
           fi
-          mapfile -t old_releases < <(gh release list --limit 100 --json tagName,createdAt --jq 'sort_by(.createdAt) | reverse | .[3:][] | .tagName')
-          for old_tag in "${old_releases[@]}"; do
-            gh release delete "$old_tag" --yes --cleanup-tag 2>/dev/null || true
-          done
+
+      - name: Upload publication evidence
+        if: always() && startsWith(github.ref, 'refs/tags/')
+        uses: actions/upload-artifact@v4
+        with:
+          name: unified-repository-evidence
+          path: evidence/
+          if-no-files-found: warn
+      - name: Remove runner signing key
+        if: always()
+        run: rm -f signingkey.jks

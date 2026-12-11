@@ -1,12 +1,22 @@
 # NoyManga 使用与开发说明
 
-NoyManga 是独立的中文漫画来源模块，提供热门、最新、关键词搜索、详情、章节和图片阅读。它与 MangaYun 的发布工作流、索引和版本标签分开维护。
+NoyManga 是独立的中文漫画来源模块，提供热门、最新、关键词搜索、详情、章节和图片阅读；它与 MangaYun 共用 Mihon 仓库和正式发布流程，但保留独立版本与来源实现。
 
-## 安装
+## 安装与发布
 
-在 Mihon/Komikku 中安装由 GitHub Actions 构建的 NoyManga APK。开发或验收时，从 Actions 的 `noymanga-release-apk` artifact 下载 APK，再通过宿主应用的扩展安装入口导入；这个 artifact 只包含 NoyManga，不会替换 MangaYun 的仓库索引或 Release 资产。
+Mihon 与 Komikku 用户只需添加一次仓库，然后在扩展列表按需安装 MangaYun、NoyManga 或两者。现有 MangaYun 仓库用户刷新扩展列表即可：
 
-APK 由 `.github/workflows/build-noymanga.yml` 在 GitHub Actions 中组装。工作流支持手动触发，也会在 NoyManga 模块、契约测试、说明或证据发生变更时运行。不要在本地执行 `assembleRelease`；本地只运行 Kotlin 编译、lint 和单元测试等非 APK 检查。
+```text
+https://github.com/napstablook666/mangayun-mihon-extension/releases/latest/download/repo.json
+```
+
+也可使用兼容入口 `https://github.com/napstablook666/mangayun-mihon-extension/releases/latest/download/index.min.json`；两个地址都列出同一发布快照中的两款扩展。正式版本沿用现有 MangaYun APK 签名证书。
+
+开发预览从 GitHub Actions 的 `noymanga-preview-apk` artifact 获取。它是单插件预览包，不会更新正式索引；若预览包使用调试签名，安装正式版前需先卸载预览版。正式仓库更新由 `release-mangayun.yml` 统一发布：MangaYun 使用 `vX.Y.Z`，NoyManga 使用 `noymanga-vX.Y.Z`；每个 Release 都包含两款插件和双插件索引。
+
+APK 只在 GitHub Actions 组装和签名。本地只运行 Kotlin 编译、lint 和单元测试等非 APK 检查。
+
+`.github/workflows/build-noymanga.yml` 只构建开发预览；正式版由 `.github/workflows/release-mangayun.yml` 统一发布。
 
 ## 账号设置
 
@@ -44,4 +54,4 @@ APK 由 `.github/workflows/build-noymanga.yml` 在 GitHub Actions 中组装。�
 PYTHONDONTWRITEBYTECODE=1 py -3 -m unittest discover -s .github/scripts -p 'test_*.py'
 ```
 
-完整的 NoyManga Actions 流程还会运行模块测试、`lintRelease` 和 `assembleRelease`，然后上传 `src/zh/noymanga/build/outputs/apk/release/*.apk`。本地验证不替代 Actions APK 构建。
+预览流程运行 NoyManga 模块测试、`lintRelease` 和 `assembleRelease` 并上传 APK；正式发布流程测试、lint、构建和签名两款扩展，验证完整草稿资产后再切换最新 Release。发布与回滚步骤见[发布检查清单](./release-checklist.md)。
