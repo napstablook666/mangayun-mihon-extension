@@ -55,26 +55,30 @@ class NoyMangaApi(
         }
     }
 
-    suspend fun bookList(page: Int, sort: String): NoyMangaListing {
+    suspend fun bookList(page: Int, sort: String, finished: String = ""): NoyMangaListing {
         require(page > 0)
-        require(sort == "views" || sort == "new")
+        require(sort in listOf("views", "new", "favorites", "rating"))
+        require(finished in listOf("", "false", "true"))
         val response = json.decodeFromJsonElement<NoyMangaBookListResponse>(
-            post("/b1/booklist", "page" to page.toString(), "sort" to sort, "finished" to ""),
+            post("/b1/booklist", "page" to page.toString(), "sort" to sort, "finished" to finished),
         )
         return NoyMangaListing(response.info, page.toLong() * PAGE_SIZE < response.len)
     }
 
-    suspend fun search(page: Int, query: String): NoyMangaListing {
+    suspend fun search(page: Int, query: String, mode: String = "default", sort: String = "", finished: String = ""): NoyMangaListing {
         require(page > 0)
+        require(mode in listOf("default", "tag", "author"))
+        require(sort in listOf("", "views", "favorites", "rating"))
+        require(finished in listOf("", "false", "true"))
         val response = json.decodeFromJsonElement<NoyMangaSearchResponse>(
             post(
                 "/v4/search/fetch",
                 "value" to query,
-                "mode" to "default",
-                "sort" to "",
+                "mode" to mode,
+                "sort" to sort,
                 "type" to "book",
                 "page" to page.toString(),
-                "finished" to "",
+                "finished" to finished,
             ),
         )
         return NoyMangaListing(

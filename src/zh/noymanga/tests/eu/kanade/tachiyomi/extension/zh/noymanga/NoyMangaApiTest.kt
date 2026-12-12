@@ -117,6 +117,36 @@ class NoyMangaApiTest {
     }
 
     @Test
+    fun `catalog sends chosen completion and additional supported sorts`() = runBlocking {
+        NoyMangaTestServer().use { server ->
+            repeat(2) { server.catalog() }
+            assertEquals(101L, server.api.bookList(2, "favorites", "false").books.single().id)
+            assertEquals(101L, server.api.bookList(3, "rating", "true").books.single().id)
+            assertEquals(
+                listOf(
+                    mapOf("page" to "2", "sort" to "favorites", "finished" to "false"),
+                    mapOf("page" to "3", "sort" to "rating", "finished" to "true"),
+                ),
+                server.requests.map { it.form() },
+            )
+            assertTrue(server.requests.all { it.path == CATALOG_PATH && it.method == "POST" })
+        }
+    }
+
+    @Test
+    fun `keyword search sends selected mode sorting and completion to the server`() = runBlocking {
+        NoyMangaTestServer().use { server ->
+            server.enqueue("""{"status":"ok","count":1,"data":[{"id":101,"name":"作者样本","mode":1,"source":"book"}]}""")
+            assertEquals(101L, server.api.search(2, "作者 & 标签", "author", "rating", "true").books.single().id)
+            assertEquals(
+                mapOf("value" to "作者 & 标签", "mode" to "author", "sort" to "rating", "type" to "book", "page" to "2", "finished" to "true"),
+                server.requests.single().form(),
+            )
+            assertEquals("/api/v4/search/fetch", server.requests.single().path)
+        }
+    }
+
+    @Test
     fun `serial detail preserves chapter names categories IDs and descending order`() = runBlocking {
         NoyMangaTestServer().use { server ->
             server.enqueue(

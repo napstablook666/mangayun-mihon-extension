@@ -5,6 +5,7 @@ import androidx.preference.EditTextPreference
 import androidx.preference.PreferenceScreen
 import androidx.preference.SwitchPreferenceCompat
 import eu.kanade.tachiyomi.source.ConfigurableSource
+import eu.kanade.tachiyomi.source.model.Filter
 import eu.kanade.tachiyomi.source.model.FilterList
 import eu.kanade.tachiyomi.source.model.MangasPage
 import eu.kanade.tachiyomi.source.model.Page
@@ -14,6 +15,7 @@ import eu.kanade.tachiyomi.source.model.SMangaUpdate
 import keiyoushi.annotation.Source
 import keiyoushi.source.KeiSource
 import keiyoushi.utils.getPreferencesLazy
+import kotlinx.serialization.json.JsonElement
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.Request
@@ -81,8 +83,27 @@ abstract class NoyManga :
         bookList(page, "new").toMangasPage(this)
     }
 
+    override fun getFilterList(data: JsonElement?): FilterList = FilterList(
+        CompletionFilter(),
+        Filter.Header("浏览（留空关键词）"),
+        BrowseSortFilter(),
+        Filter.Separator(),
+        Filter.Header("搜索（输入关键词）"),
+        SearchModeFilter(),
+        SearchSortFilter(),
+    )
+
     override suspend fun getSearchMangaList(page: Int, query: String, filters: FilterList): MangasPage = session.withSession {
-        (if (query.isBlank()) bookList(page, "views") else search(page, query)).toMangasPage(this)
+        val finished = filters.filterIsInstance<CompletionFilter>().firstOrNull()?.value ?: ""
+        val result = if (query.isBlank()) {
+            val sort = filters.filterIsInstance<BrowseSortFilter>().firstOrNull()?.value ?: "views"
+            bookList(page, sort, finished)
+        } else {
+            val mode = filters.filterIsInstance<SearchModeFilter>().firstOrNull()?.value ?: "default"
+            val sort = filters.filterIsInstance<SearchSortFilter>().firstOrNull()?.value ?: ""
+            search(page, query, mode, sort, finished)
+        }
+        result.toMangasPage(this)
     }
 
     override suspend fun getMangaByUrl(url: HttpUrl): SManga? {

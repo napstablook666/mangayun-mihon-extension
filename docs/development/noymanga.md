@@ -28,6 +28,17 @@ APK 只在 GitHub Actions 组装和签名。本地只运行 Kotlin 编译、lint
 
 凭据由宿主的来源设置保存；仓库没有内置账号、邮箱或密码。清空或更换账号后，来源会清理旧会话并使用新凭据重新登录。
 
+## 浏览与搜索筛选
+
+打开来源的筛选菜单后，选择条件并应用：
+
+- **完结状态**：全部、连载中、已完结，同时适用于浏览和关键词搜索。
+- **浏览排序**：留空关键词时，按最多浏览、最新更新、最多收藏或最高评分排列。
+- **搜索方式**：输入关键词后，按名称、标签或作者搜索；结果仅包含漫画。
+- **搜索排序**：输入关键词后，按默认、最多浏览、最多收藏或最高评分排列。
+
+排序与完结条件会随请求发送到站点，翻页时继续保留；重置筛选会恢复默认值。来源首页的“最近更新”和“浏览”仍分别使用最新更新、最多浏览排序。
+
 ## 使用时自动签到
 
 自动签到是来源操作触发的协作流程，不是后台定时任务：
@@ -48,10 +59,22 @@ APK 只在 GitHub Actions 组装和签名。本地只运行 Kotlin 编译、lint
 
 ## 开发检查
 
-使用 JDK 21 运行计划中的非 APK 检查：
+使用 JDK 21 运行计划中的非 APK 检查。worktree 不包含 `local.properties` 时，先设置 `ANDROID_HOME`/`ANDROID_SDK_ROOT` 指向本机 Android SDK（或在仓库根目录创建 `local.properties` 并写入 `sdk.dir`）：
 
-```text
+```bash
+./gradlew :src:zh:noymanga:testDebugUnitTest :src:zh:noymanga:spotlessKotlinCheck :src:zh:noymanga:lintRelease --no-daemon
 PYTHONDONTWRITEBYTECODE=1 py -3 -m unittest discover -s .github/scripts -p 'test_*.py'
 ```
 
 预览流程运行 NoyManga 模块测试、`lintRelease` 和 `assembleRelease` 并上传 APK；正式发布流程测试、lint、构建和签名两款扩展，验证完整草稿资产后再切换最新 Release。发布与回滚步骤见[发布检查清单](./release-checklist.md)。
+
+## 设备验收
+
+自动化测试覆盖请求协议和来源入口；界面流程使用 GitHub Actions 的 `noymanga-preview-apk` artifact 安装后执行，每步记录截图或录屏：
+
+1. 打开浏览页的 NoyManga 来源并点“筛选”：应出现完结状态、浏览排序、搜索方式、搜索排序四项，默认依次为全部、最多浏览、名称、默认。
+2. 关键词留空，将浏览排序依次切到最新更新、最多收藏、最高评分并应用：列表应按对应排序刷新；翻到第 2 页后排序保持不变。
+3. 关键词留空，将完结状态依次切到连载中、已完结：结果只应包含对应状态的漫画。
+4. 输入关键词，将搜索方式依次切到标签、作者，搜索排序依次切到最多浏览、最多收藏、最高评分并应用：结果只应包含漫画，翻页后条件保持不变。
+5. 点“重置”：四项恢复默认；再次浏览应回到最多浏览排序。
+6. 保存账号后重新进入浏览和搜索：应复用已保存凭据直接登录，来源首页“最近更新”仍按最新更新排序。
