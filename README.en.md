@@ -2,9 +2,9 @@
   <img src="./src/zh/mangayun/res/mipmap-xxxhdpi/ic_launcher.png" alt="MangaYun icon" width="96">
 </p>
 
-<h1 align="center">MangaYun</h1>
+<h1 align="center">MangaYun + NoyACG</h1>
 
-<p align="center">One Mihon extension repository for MangaYun multi-site search and the independent NoyManga source.</p>
+<p align="center">One Mihon / Komikku repository for MangaYun cloud search and the independent NoyACG manga source.</p>
 
 <p align="center">
   <a href="./README.en.md">English</a> | <a href="./README.md">简体中文</a>
@@ -19,7 +19,7 @@
 
 Search once, browse results from a dozen Chinese manga sites without installing a separate source for each one. MangaYun wraps the YunMan cloud aggregation API into a standard Mihon extension — requests are HMAC-SHA256 signed, responses are JSON, and every manga and chapter gets a stable identifier that won't drift between refreshes.
 
-This repository also publishes NoyManga as an independent source. Add the repository URL below to Mihon to install MangaYun, NoyManga, or both. Their versions advance independently, while every official release updates a repository snapshot containing both. See the [NoyManga guide](./docs/development/noymanga.md) for account settings and automatic check-in.
+This repository also publishes NoyACG as an independent source. Add the repository URL below to Mihon to install MangaYun, NoyACG, or both. Their versions advance independently, while every official release updates a repository snapshot containing both. See the [NoyACG guide](./docs/development/noymanga.md) for account settings and automatic check-in.
 
 ## Highlights
 
@@ -28,7 +28,7 @@ This repository also publishes NoyManga as an independent source. Add the reposi
 | Multi-site search | One query returns aggregated results from multiple Chinese manga sources |
 | Stable identifiers | Each manga and chapter uses the source site ID plus remote URL — keys stay consistent across refreshes |
 | Signed JSON API | HMAC-SHA256 signed requests, no scraping, no HTML parsing |
-| Independent manga source | NoyManga adds popular/latest browsing, search, chapter reading, and check-in on use |
+| Independent manga source | NoyACG adds popular/latest browsing, search, chapter reading, and check-in on use |
 | One repository | Both extensions use one Mihon repository URL and keep independent versions |
 | Keiyoushi-based | Built on the standard Mihon extension framework, compatible with Mihon repositories |
 
@@ -67,7 +67,7 @@ Mihon also accepts the Keiyoushi-style `index.min.json` entry point, which resol
 https://github.com/napstablook666/mangayun-mihon-extension/releases/latest/download/index.min.json
 ```
 
-Install **MangaYun**, **NoyManga**, or both from the extensions list. If MangaYun is already in your repositories, refresh that list; no second repository URL is needed.
+Install **MangaYun**, **NoyACG**, or both from the extensions list. If MangaYun is already in your repositories, refresh that list; no second repository URL is needed.
 
 ### Development checks
 
@@ -79,18 +79,20 @@ Use JDK 21 and the Android SDK. Run non-APK checks locally:
 
 GitHub Actions builds and signs APKs. The `noymanga-preview-apk` artifact is a development preview, not an official repository update.
 
-MangaYun and NoyManga versions are managed independently in `src/zh/mangayun/build.gradle.kts` and `src/zh/noymanga/build.gradle.kts`.
+MangaYun and NoyACG versions are managed independently in `src/zh/mangayun/build.gradle.kts` and `src/zh/noymanga/build.gradle.kts`.
 
-## Using the extensions
+## Quick Start
 
-- **MangaYun:** Install it from the extensions list, then search, browse aggregated results, and open manga chapters. Mihon saves reading progress locally.
-- **NoyManga:** Enter your site account and password in the source settings, then browse popular, latest, or search. Automatic check-in is enabled by default, runs only when the source is used, and never runs in the background while the app is closed. See the [NoyManga guide](./docs/development/noymanga.md).
+After installing the extension or extensions you need:
 
-Official releases retain the established MangaYun signing certificate, so existing official MangaYun installations can update normally. If you installed a debug-signed NoyManga preview APK, uninstall that extension and install the official copy from this repository once.
+1. **MangaYun:** Open search, enter a keyword, and select a manga to view its details and chapters. Mihon saves reading progress locally.
+2. **NoyACG:** Configure your site account or email and password in source settings. Then browse popular, latest, or search. Automatic check-in is enabled by default and runs only while the source is in use. See the [NoyACG guide](./docs/development/noymanga.md).
+
+Official releases retain the established MangaYun signing certificate, so existing official MangaYun installations can update normally. If you installed a debug-signed NoyACG preview APK, uninstall that extension and install the official copy from this repository once.
 
 ## Automatic releases
 
-Pushing a MangaYun `vX.Y.Z` tag or a NoyManga `noymanga-vX.Y.Z` tag triggers the same GitHub Actions publisher. Each official release contains both independently versioned APKs, the source archive, and an index for both extensions. Existing releases are retained for installation, updates, and rollback.
+Pushing `vX.Y.Z` or `noymanga-vX.Y.Z` tags triggers the same GitHub Actions publisher. Each official release contains both independently versioned APKs, the source archive, and an index for both extensions. Existing releases are retained for installation, updates, and rollback.
 
 The publisher checks both APKs against their package/version metadata and the established official certificate, uploads a draft, verifies every asset, then promotes it to the latest release. It also checks the stable URLs after promotion and restores the previous latest release if verification fails. See the [release checklist](./docs/development/release-checklist.md).
 
@@ -102,7 +104,7 @@ PRs are welcome. Open an issue or submit a pull request for improvements.
 
 ## Source code
 
-MangaYun lives in `src/zh/mangayun/`, and NoyManga lives in `src/zh/noymanga/`. This project builds on the [Keiyoushi extensions-source](https://github.com/keiyoushi/extensions-source) framework.
+MangaYun lives in `src/zh/mangayun/`, and NoyACG lives in `src/zh/noymanga/`. This project builds on the [Keiyoushi extensions-source](https://github.com/keiyoushi/extensions-source) framework.
 
 ## License
 

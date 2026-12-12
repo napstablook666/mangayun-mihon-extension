@@ -181,6 +181,7 @@ class ReleaseMetadataTests(unittest.TestCase):
 
         repository = json.loads(output.read_text(encoding="utf-8"))
         index = json.loads(legacy.read_text(encoding="utf-8"))
+        self.assertEqual(repository["name"], "MangaYun + NoyACG")
         extensions = {item["packageName"]: item for item in repository["extensionList"]["extensions"]}
         self.assertEqual(set(extensions), {generate_repo.MANGAYUN_PACKAGE, generate_repo.NOYMANGA_PACKAGE})
         self.assertEqual(extensions[generate_repo.MANGAYUN_PACKAGE]["versionName"], "1.6.12")

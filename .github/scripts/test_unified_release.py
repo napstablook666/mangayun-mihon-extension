@@ -266,7 +266,7 @@ class RepositoryDocumentationContractTests(unittest.TestCase):
         for filename in ("README.md", "README.en.md"):
             with self.subTest(filename=filename):
                 text = (ROOT / filename).read_text(encoding="utf-8")
-                for required in (REPOSITORY_URL, LEGACY_URL, "MangaYun", "NoyManga", "vX.Y.Z", "noymanga-vX.Y.Z", "./docs/development/noymanga.md", "noymanga-preview-apk"):
+                for required in (REPOSITORY_URL, LEGACY_URL, "MangaYun", "NoyACG", "vX.Y.Z", "noymanga-vX.Y.Z", "./docs/development/noymanga.md", "noymanga-preview-apk"):
                     self.assertIn(required, text)
                 self.assertNotIn("./gradlew :src:zh:mangayun:assembleRelease", text)
 

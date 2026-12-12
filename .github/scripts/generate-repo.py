@@ -156,7 +156,7 @@ def build_repository(releases: list[tuple[dict, Path]], tag: str, repository_nam
             },
         )
     return {
-        "name": "MangaYun",
+        "name": "MangaYun + NoyACG",
         "badgeLabel": "MANGA",
         "signingKey": signing_key.lower(),
         "contact": {"website": f"https://github.com/{repository_name}", "discord": None},
