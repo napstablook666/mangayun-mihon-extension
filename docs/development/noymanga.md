@@ -59,9 +59,10 @@ APK 只在 GitHub Actions 组装和签名。本地只运行 Kotlin 编译、lint
 
 ## 开发检查
 
-使用 JDK 21 运行计划中的非 APK 检查：
+使用 JDK 21 运行计划中的非 APK 检查。worktree 不包含 `local.properties` 时，先设置 `ANDROID_HOME`/`ANDROID_SDK_ROOT` 指向本机 Android SDK（或在仓库根目录创建 `local.properties` 并写入 `sdk.dir`）：
 
-```text
+```bash
+./gradlew :src:zh:noymanga:testDebugUnitTest :src:zh:noymanga:spotlessKotlinCheck :src:zh:noymanga:lintRelease --no-daemon
 PYTHONDONTWRITEBYTECODE=1 py -3 -m unittest discover -s .github/scripts -p 'test_*.py'
 ```
 
