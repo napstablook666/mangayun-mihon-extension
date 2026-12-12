@@ -77,7 +77,7 @@ class RepositoryVerifierIntegrationTests(unittest.TestCase):
             icon = ROOT / f"src/zh/{module}/res/mipmap-xxxhdpi/ic_launcher.png"
             self.responses[f"/{module}.png"] = icon.read_bytes()
         self.repository = {
-            "name": "MangaYun", "badgeLabel": "MANGA", "signingKey": PINNED_CERTIFICATE,
+            "name": "MangaYun + NoyACG", "badgeLabel": "MANGA", "signingKey": PINNED_CERTIFICATE,
             "extensionList": {"extensions": self.extensions},
         }
         self.publish_documents()

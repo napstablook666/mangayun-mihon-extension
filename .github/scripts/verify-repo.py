@@ -137,7 +137,7 @@ def verify_documents(
     evidence_dir: Path,
     run: Callable | None = None,
 ) -> dict:
-    if repository.get("name") != "MangaYun" or repository.get("badgeLabel") != "MANGA":
+    if repository.get("name") != "MangaYun + NoyACG" or repository.get("badgeLabel") != "MANGA":
         raise ValueError("repository identity differs from the established Mihon repository")
     if repository.get("signingKey", "").lower() != EXPECTED_SIGNING_KEY:
         raise ValueError("repo.json signingKey differs from the established MangaYun certificate")
