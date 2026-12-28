@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - preview/mangayun-403
     tags:
       - "v*"
       - "noymanga-v*"
@@ -49,6 +50,17 @@ jobs:
         run: |
           ./gradlew :src:zh:mangayun:testDebugUnitTest :src:zh:mangayun:spotlessKotlinCheck :src:zh:mangayun:lintRelease :src:zh:noymanga:testDebugUnitTest :src:zh:noymanga:spotlessKotlinCheck :src:zh:noymanga:lintRelease --no-daemon
           PYTHONDONTWRITEBYTECODE=1 python .github/scripts/check-community-tests.py
+      - name: Build MangaYun preview
+        if: github.event_name == 'push' && github.ref == 'refs/heads/preview/mangayun-403'
+        run: ./gradlew :src:zh:mangayun:assembleDebug --no-daemon
+      - name: Upload MangaYun preview APK
+        if: github.event_name == 'push' && github.ref == 'refs/heads/preview/mangayun-403'
+        uses: actions/upload-artifact@v4
+        with:
+          name: mangayun-403-preview
+          path: src/zh/mangayun/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 7
 
   release:
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
