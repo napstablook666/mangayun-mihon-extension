@@ -131,6 +131,51 @@ class MangaYunCommunityTest {
         assertEquals(listOf(null, "same"), calls)
     }
 
+    @Test
+    fun `restricted search skips unrelated cards and preserves distinct sources`() = runBlocking {
+        val calls = mutableListOf<String?>()
+        val exact = card("A 漫画")
+        val results = searchCommunityTitles(" a漫画 ") { title, cursor ->
+            assertEquals("a漫画", title)
+            calls.add(cursor)
+            when (cursor) {
+                null -> feed(card("其他"), exact.copy(siteId = ""), nextCursor = "opaque")
+                "opaque" -> feed(card("A漫画外传"), exact, exact, exact.copy(siteId = "other"), card("无关"), nextCursor = "unused")
+                else -> error("Unexpected cursor: $cursor")
+            }
+        }
+        assertEquals(listOf(null, "opaque"), calls)
+        assertEquals(listOf("A 漫画", "A 漫画", "A漫画外传"), results.map { it.title })
+        assertEquals(listOf("site", "other", "site"), results.map { it.siteId })
+        assertEquals(exact.detailUrl, results.first().detailUrl)
+    }
+
+    @Test
+    fun `restricted search reports 403 on no match and bounds cursor requests`() = runBlocking {
+        for (expectedCalls in 1..3) {
+            var calls = 0
+            val failure = runCatching {
+                searchCommunityTitles("漫画") { _, _ ->
+                    calls++
+                    val next = when (expectedCalls) {
+                        1 -> " "
+                        2 -> "same"
+                        else -> "next-$calls"
+                    }
+                    feed(card("无关"), nextCursor = next)
+                }
+            }.exceptionOrNull()
+            assertTrue(failure is java.io.IOException && failure.message.orEmpty().contains("403"))
+            assertEquals(expectedCalls, calls)
+        }
+    }
+
+    @Test
+    fun `blank fallback does not request unfiltered feed`() = runBlocking {
+        val results = searchCommunityTitles("  ") { _, _ -> error("No request expected") }
+        assertTrue(results.isEmpty())
+    }
+
     private fun card(title: String) = MangaYunCommunityCard(title = title, siteId = "site", detailUrl = "https://example.com/$title")
 
     private fun feed(vararg cards: MangaYunCommunityCard, nextCursor: String? = null) = MangaYunCommunityFeedResponse(
