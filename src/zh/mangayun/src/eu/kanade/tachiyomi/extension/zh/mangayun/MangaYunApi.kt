@@ -117,6 +117,10 @@ internal class MangaYunApi(private val source: MangaYun) {
 
         return source.headers.newBuilder()
             .set("Content-Type", "application/json")
+            // The API gates on same-origin Origin/Referer too: without them even a valid
+            // signature is refused with 403 (observed 2026-12-30).
+            .set("Origin", source.baseUrl)
+            .set("Referer", source.baseUrl + "/")
             .set("x-ym-ts", timestamp)
             .set("x-ym-nonce", nonce)
             .set("x-ym-pow", proof.toString())

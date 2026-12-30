@@ -2,7 +2,7 @@ package eu.kanade.tachiyomi.extension.zh.mangayun
 
 import java.security.MessageDigest
 
-const val YM_SALT = "ym-cloud_ream-2026_v9-aegis_3c"
+const val YM_SALT = "ym-manga_yun-2026_v9-aegis_3c"
 const val YM_FEAT = "f"
 const val YM_POW_CHARS = "abcdefghijklmnopqrstuvwxyz0123456789"
 const val YM_POW_EPOCH_MS = 300_000L

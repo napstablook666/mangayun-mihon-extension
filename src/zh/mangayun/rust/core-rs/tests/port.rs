@@ -27,7 +27,7 @@ fn body_hash_empty_is_empty() {
 fn pow_challenge_vector() {
     assert_eq!(
         ym_pow_challenge("/api/search".to_string(), 42).unwrap(),
-        "ae0f856fc20fcd720142a639d8f073c65c6a7443c12ab0f3f3ff302d2c0b12df"
+        "9d2366df92f67c4809d5ea0a737a77ae98437e77494d8df7cbbb4a70794c7a8b"
     );
 }
 

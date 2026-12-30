@@ -209,229 +209,229 @@
 {"fn":"sha256Hex","args":["aⅠb Ⅻ"],"ok":"da9cf8ae08a9054643c590fa59cb714f8bfde7af8d23de73344b4000c7cac78b"}
 {"fn":"sha256Hex","args":["a\ud801\udc00b \ud835\udc00bc"],"ok":"abf46dba5dae8b506447b2206600726690aa1cc41b7e2b1b2b07c5c64f4dfb0c"}
 {"fn":"sha256Hex","args":["कि ٣٤"],"ok":"9dc1759d14c77f7412fba6d5bb0642548a47c8dfe66c84ef88bf55fd6e30101b"}
-{"fn":"ymPowChallenge","args":["a\ud83d\ude00b\ud83d\ude00c",2147483647],"ok":"a2b8e6c25cb6ad7eb639413d397f82dd0d102df442acf2ba8c524993e03083b2"}
-{"fn":"ymPowChallenge","args":["a\ud83d\ude00b\ud83d\ude00c",42],"ok":"30ec6d6a35248b2e8bcd9a8ba4113684831a2fdb2a263e0b3a356d0fb3595660"}
-{"fn":"ymPowChallenge","args":["ΣΊΣΥΦΟΣ",7],"ok":"50a10273eb05282d1f5ec7cc87627fc247d36e02673332fde9a769b7c29e4a6b"}
-{"fn":"ymPowChallenge","args":["src/a/b.ts",2],"ok":"f7b98afb9c3dc29ae26c049ec37b84f9493d761b904ed17674c2926dbb7b81e9"}
-{"fn":"ymPowChallenge","args":["ünïcödé",2],"ok":"f558ade151db429eb8173c2a6f9090a8f551dbd2d020f85636c583a532c036ee"}
-{"fn":"ymPowChallenge","args":["a",7],"ok":"2754d1a3e369a7cfe5d312b8282b0814b2014b078a6110ab2bfa5ecfbc60047c"}
-{"fn":"ymPowChallenge","args":["﻿bom",2],"ok":"1eeab932bf26cfcf1beab974583952711cbfeb15ef48dc9d1fefb1f342e86174"}
-{"fn":"ymPowChallenge","args":["emoji \ud83d\udc4d\ud83c\udffd mix",-1],"ok":"6258454a56429f6d0711d77c110e36d0051f8bc076f539c9beabfed9c470eaa5"}
-{"fn":"ymPowChallenge","args":["  padded  abc",100],"ok":"1b6a0be1573c988debe82a365e2ad739ab571d2ec741001229b8631218204073"}
-{"fn":"ymPowChallenge","args":["",-1],"ok":"601ed5b8e5d3a335424f2a890461fd6d12c7b2296abc218a9a50dcf823876316"}
-{"fn":"ymPowChallenge","args":["日本語のテキスト",-2147483648],"ok":"d4bf236a96c7da73dc7dee4a1d15ad2fa1de8d5bebe7ae677cc9a4486b790b0e"}
-{"fn":"ymPowChallenge","args":["",9223372036854775807],"ok":"1d01181c7d34bb6757733802b0b3aef7d6dd3a8666c20e7ed7b95ccbd3ff1d5e"}
-{"fn":"ymPowChallenge","args":["Hello World",2147483647],"ok":"5863ce6e7a594c67bf42377d54fbd6cfd5589d75f1e9acf57e2bcf382a3acca4"}
-{"fn":"ymPowChallenge","args":["emoji \ud83d\udc4d\ud83c\udffd mix",-2147483648],"ok":"8d0bc9c47e362683f3f7f4483627c57f90c84a98f149e4e4cc315d6e9b515e3c"}
-{"fn":"ymPowChallenge","args":["tab\tseparated",255],"ok":"a8864ad13d0a6d6e2d97ab4a3e22cc2bf8a39b8ece39b11789db854ab5e3e0dd"}
-{"fn":"ymPowChallenge","args":[".leading",2147483647],"ok":"0c5428cd9b8dcc251e1f0e9c594877a45e174ecc009d9ff7cfbc647e631cd50b"}
-{"fn":"ymPowChallenge","args":["",-100],"ok":"6affa0a51c22dc71f7fb3cbaa3a917be39fa1673b099ef28f863c4f3084e6723"}
-{"fn":"ymPowChallenge","args":["é",255],"ok":"c2c987f61a215d175491a861d34da66583854960b8acb046a1b5cf15e2a4030e"}
-{"fn":"ymPowChallenge","args":["HELLO",-100],"ok":"a1314cc4421a3d18a838ed0ed77f9f1b9d6d7d982e6d83e55769c0bea2c1e6ef"}
-{"fn":"ymPowChallenge","args":["ΣΊΣΥΦΟΣ",0],"ok":"44e63c0e569fb9654bcd849af0cdf628972fdb3dfc86327b6a031d5f4a1e1e65"}
-{"fn":"ymPowChallenge","args":["HELLO",42],"ok":"cc888756a746d3a3d7ab612e6f65c5f6091313e3716a4f5c62679b82a808ac66"}
-{"fn":"ymPowChallenge","args":["日本語のテキスト./x/**/*.json",255],"ok":"6eb8cb89909fe09759d6eb7fbbe2f47cfd5a81333b50a416dc6a71d4515aca54"}
-{"fn":"ymPowChallenge","args":["",42],"ok":"cfc0ccecb10045d629b18bfb5c74077e6d8cfec482b3bf0ec604d51a47164d9b"}
-{"fn":"ymPowChallenge","args":["./x/**/*.json",255],"ok":"d75fb12495ca15fc2c159453afb26e76756370fb0339843eb5fe08724ba22b59"}
-{"fn":"ymPowChallenge","args":["\ud83d\ude00a..b",255],"ok":"768fa56e5d6f6422c343873e1ee438a5eeaf38c072042eb79322deab39eb865e"}
-{"fn":"ymPowChallenge","args":["trailing.",100],"ok":"d10eefd998da4e5c4365d187495ded83498e867dafef2b49b01a8a7e9222363c"}
-{"fn":"ymPowChallenge","args":["hello world",2147483647],"ok":"af412a0d7d113788fa50caf1e5077529f392e42014a440b9ca1337cf5198fa44"}
-{"fn":"ymPowChallenge","args":["./x/**/*.json",-1],"ok":"21c4caf4c7ba8d7f1a8f41a7993abe958eeec33e6d782780cfd617d0eceabcf8"}
-{"fn":"ymPowChallenge","args":["Hello World",42],"ok":"eba1cc6c7ce4a5ef9c4842544e7493fc8862a314b14ea0862375ac59c126ab96"}
-{"fn":"ymPowChallenge","args":["src/a/b.ts",9223372036854775807],"ok":"92940a2da9098e27e3bc90a82265def00dda02b18d4dd1e7273cef0515f59f4f"}
-{"fn":"ymPowChallenge","args":["a",42],"ok":"2157c08af024f218bd2b5e9f8ddb3eb88a3ff98e1403c2539f1191b060d2b761"}
-{"fn":"ymPowChallenge","args":["﻿bom",7],"ok":"9f1a22b11b6b27141a865d1bed29202c82d63237cbf1d05b23172bfc6652a5e7"}
-{"fn":"ymPowChallenge","args":["abc",42],"ok":"10635093d876b4ca451a89da48fd6b509a1f8359a3bead5f6976407704a72f0d"}
-{"fn":"ymPowChallenge","args":["tab\tseparated",100],"ok":"53312f5a0004427592fa21852e642103b2e9da3b217caffa9ad4b9fe6cc28dc8"}
-{"fn":"ymPowChallenge","args":["﻿bom",9223372036854775807],"ok":"72d5991a3820b6e0097e09fcfff650e42c4ffbfce77816f83bf2289d3de3fdb2"}
-{"fn":"ymPowChallenge","args":["emoji \ud83d\udc4d\ud83c\udffd mix\ud83d\ude00",7],"ok":"cf269ff306bbc1bac7e45c4f74c6a08396c8ac32b569677cdc601c4195072f57"}
-{"fn":"ymPowChallenge","args":["./x/**/*.json",-100],"ok":"bcf0542277062a175014f2912f18b073ab076f00a9e622648dd49874ef3d8881"}
-{"fn":"ymPowChallenge","args":["abc./x/**/*.json",255],"ok":"26fbfce798fdc84941100ff036a9628b4e53853abaca7de3b8febef5f5e87282"}
-{"fn":"ymPowChallenge","args":["a..ba..b",7],"ok":"a6e81c1a4c13f43827e7cb6280080f57f41b9e82c57ae8abba91f28b07450263"}
-{"fn":"ymPowChallenge","args":["trailing.",2147483647],"ok":"972d00b845b819240c41e19361207a7d749fe93e386eb4ab1151c1dd02268627"}
-{"fn":"ymPowChallenge","args":["line1\nline2",9223372036854775807],"ok":"557a7aa9d634dfd1f1a1645256ac0d7d9e1b507855d32ea5ba36db823dc24710"}
-{"fn":"ymPowChallenge","args":["İstanbul",255],"ok":"8610d0a55ceff3171cf68f51bd3fc2ef31a34107891f55106d3713bae50c94c6"}
-{"fn":"ymPowChallenge","args":["{name} has {count} itemsHELLO",-2147483648],"ok":"94925e2ff929b39d06fb444f79f4cb3db4d9c1386dfa8b3bc7cdeee9ad152eed"}
-{"fn":"ymPowChallenge","args":["{name} has {count} itemstab\tseparated",9223372036854775807],"ok":"345787ab29349333dc453d69a80be832770a0df2dc313291533ff78355b549a6"}
-{"fn":"ymPowChallenge","args":["straße",-2147483648],"ok":"ffe9178d42e9a6873b4cf36c1071b9b6031cdb8238db67e0517d72627d165b9b"}
-{"fn":"ymPowChallenge","args":["a..b",100],"ok":"b8eda4e96108938d3155ae3abfe331c80d208cccfdbd31a16fb1df81a41b3616"}
-{"fn":"ymPowChallenge","args":["a..b",2],"ok":"a9f3db77b80756221825ecbee929dd20bd2ced3a86d991b1da1afe3a462bb0a3"}
-{"fn":"ymPowChallenge","args":[".leading",42],"ok":"94d2456c1dddc2b9f533cc6ef0c24eda4a7b176f9e019e75b7f458fad5df2aa7"}
-{"fn":"ymPowChallenge","args":["ns:key.path",-1],"ok":"d29c03596ec11c4ffdc2012e07846c8058235916d76bc26777c2dfdb02cfb56b"}
-{"fn":"ymPowChallenge","args":["trailing.",7],"ok":"d461c4a46c643af1c84c2a7ceb848ee540cde6f50e3dd321b6ab6b3a0db69c7e"}
-{"fn":"ymPowChallenge","args":["a:b:ca\ud83d\ude00b\ud83d\ude00c",0],"ok":"a5dd470f840ca0821c811aa84e5d0f6ec97f5f609389e3aac5768dc5c0976a71"}
-{"fn":"ymPowChallenge","args":["日本語のテキストİstanbul",9223372036854775807],"ok":"a212ca719cf99ec9ffd328c4dff87072c30ca5ac9fcfd42256141a7e8109c347"}
-{"fn":"ymPowChallenge","args":["a\ud83d\ude00b\ud83d\ude00c",-2147483648],"ok":"1a00de2b5af56d57f5808348f5072f5d388433c4cd274fdd1dfea41a060b95ee"}
-{"fn":"ymPowChallenge","args":["日本語のテキスト﻿bom",-1],"ok":"29a37d7b2822e21cdf05ba63dfcd8c9377150aab44ba431a3df21a9b5f3ecb8a"}
-{"fn":"ymPowChallenge","args":["ünïcödé",2147483647],"ok":"d489d98a740649fa2c6f435f190b8e6d768a3895b5a4563d111549ffca432f47"}
-{"fn":"ymPowChallenge","args":["abcünïcödé",-2147483648],"ok":"a230631ed1da0fde203d6fb21a5bf0cff83c811b9fc5e1054a0d9b5202405915"}
-{"fn":"ymPowChallenge","args":["a",100],"ok":"7b34080c73362555f1a934c62988aac00fe1cd7993844b6999df0e3ae746f614"}
-{"fn":"ymPowChallenge","args":["ünïcödé",255],"ok":"916572cbe533408eba3e7c942f87a727bff606f51a8efd985ce917634b5906f1"}
-{"fn":"ymPowChallenge","args":["\ud83d\ude00",7],"ok":"5e2757609beaf55d89dd1b0f4530025e71b73362eab8e00d010c70d8f8284da1"}
-{"fn":"ymPowChallenge","args":[".leading",2],"ok":"d19b54668db740106353786acfba5c2cb37139ef577f9f9dca2ba999cd533350"}
-{"fn":"ymPowChallenge","args":["a:b:c",100],"ok":"a8fff12fcc8eb2a7ea4e7d1b54d9422098549ad2bc3bb375d9f8537958b802b9"}
-{"fn":"ymPowChallenge","args":["a﻿bom",2],"ok":"e7537b216101b8722be242a813b271e39c35802d67ca50ce9222284d3637a099"}
-{"fn":"ymPowChallenge","args":["ünïcödé",-100],"ok":"f72232a6dc978ee55f2743f46b4768030991c3cba4be906fb2ca8ad3a7e33338"}
-{"fn":"ymPowChallenge","args":["HELLO",0],"ok":"906d4218e01578e3c4cf66b1ca4a691afe02a4e9216d56a81809bc82c27bbac3"}
-{"fn":"ymPowChallenge","args":["line1\nline2",42],"ok":"ffc53735ca76e5acfdf9124944d7d621534c2176f42097bc78b518ef0a8187cf"}
-{"fn":"ymPowChallenge","args":["a..b",0],"ok":"cd6993a09a5a752a3e7bc85002b8378a3b4b511098000ef808f2d0e02cafef10"}
-{"fn":"ymPowChallenge","args":["İstanbul",9223372036854775807],"ok":"e90c3635bcc17311b4a94b9b98aac6fcb64b6ee0c8677c262dc83f5b7f6bc91f"}
-{"fn":"ymPowChallenge","args":[":",9223372036854775807],"ok":"d8a264dd880e581eabbcf8a2351020edd59f9932aea16fbbd92966b4b8f8b654"}
-{"fn":"ymPowChallenge","args":["key_name-1trailing.",-100],"ok":"96f7d7367d3a40fd18e656fa0786a6f2ba1eea9f9a7edd09a18e7bfd0c48727b"}
-{"fn":"ymPowChallenge","args":["日本語のテキスト",2147483647],"ok":"b8168b8f3999fc21c127f89d0043d699ba34839309abfe72cee9bb4cf3eca90b"}
-{"fn":"ymPowChallenge","args":["trailing.",2],"ok":"c6a9a4f9e9d68986e24b0f9f91e7004c6f7b06e14a8e0f59a2347c4db5103f46"}
-{"fn":"ymPowChallenge","args":["abc",255],"ok":"6763fdc92428bfeb7901e3d5105a43bfb2754bd2c4ac551d6e4cb873446f6f5f"}
-{"fn":"ymPowChallenge","args":["a\ud83d\ude00b\ud83d\ude00c﻿bom",9223372036854775807],"ok":"a8e978b295fb806086bbd5f92aa59a5693d44e724f38914ecd7510477701c8ea"}
-{"fn":"ymPowChallenge","args":["tab\tseparated",-100],"ok":"66e1dda6bc61a597fb10088d884e23b891bb9e2d8675add795d0ce1ff1b7a174"}
-{"fn":"ymPowChallenge","args":["a..b",-100],"ok":"968d7ff2afcb674dec01d6e09750cc2b52d7554b3786f4427d6bf2b383a602c6"}
-{"fn":"ymPowChallenge","args":["ab",1],"ok":"8e48239bc2cd771b2e706a256791b683c8f982a49534bc8912425afeba9db734"}
-{"fn":"ymPowChallenge","args":["key_name-1",-100],"ok":"7a11d5dcdabf0c8980714e48345640582173a2c33c32eb89b0914589d5324b05"}
-{"fn":"ymPowChallenge","args":["日本語のテキスト",-1],"ok":"76c5a449c0773e286f2067198766d398fd6711574bcea8ddb1d6ce60473b456e"}
-{"fn":"ymPowChallenge","args":["tab\tseparatedhello",255],"ok":"a8864ad13d0a6d6e2d97ab4a3e22cc2bf8a39b8ece39b11789db854ab5e3e0dd"}
-{"fn":"ymPowChallenge","args":["line1\nline2{name} has {count} items",-100],"ok":"af2f7a96463ee5a44416616d86594181fca8703b6717ecfc40d3c6eb792f38ce"}
-{"fn":"ymPowChallenge","args":["hello",-2147483648],"ok":"3f82c273584d929f1e3a3e5e299d8f701696e65088cb46ee12acddca9c8b074b"}
-{"fn":"ymPowChallenge","args":[".leading",1],"ok":"5b7621ac1200608242151d981747ffaa712faa8d32709d35fe5da45355561ccb"}
-{"fn":"ymPowChallenge","args":["./x/**/*.json",9223372036854775807],"ok":"ff0795baa6d36f69093d30ebfc46d12d0f8befdde2144b49bc5d98c39f6b7da8"}
-{"fn":"ymPowChallenge","args":["src/a/b.ts",255],"ok":"a2b30226708ffd6b3d4f53ddedb48340100346bda0183bdc4bf0519c1e35fc6c"}
-{"fn":"ymPowChallenge","args":["  padded  ",-1],"ok":"3b17781dae39fc7bb42842e82ed67b3b8423663d560176f1592fec67cfffd77b"}
-{"fn":"ymPowChallenge","args":["abc",9223372036854775807],"ok":"601f6c2f57c7c068a011a11e3a093f9c861904c012fb41d464f8fc088df0c68e"}
-{"fn":"ymPowChallenge","args":["hello worlda:b:c",255],"ok":"a6b75ce0d16de86c3c4cd1a691bac2b8b31111eb6add6c6ed4e7e0c83d9db74b"}
-{"fn":"ymPowChallenge","args":["a",-100],"ok":"9db8acb01b7c8c27ecb9869579dbb35f7b1d3a2e0ddff6c2860e540dc125e1c8"}
-{"fn":"ymPowChallenge","args":["  padded  ",100],"ok":"0a096e99ae08fc7e5adca7f73678ccf14c119bb91770840d9b7ecf51cf731f93"}
-{"fn":"ymPowChallenge","args":["hello",100],"ok":"4bb4f4f6bd612bbf4385d8b66d7bdad339b6a9c73adbbf0493f9de1477c51ce2"}
-{"fn":"ymPowChallenge","args":["ns:key.path",-2147483648],"ok":"c626511a8748376421d5f32a05ed716df73f0489fef9a62ee91038a4eee507af"}
-{"fn":"ymPowChallenge","args":["trailing.",-100],"ok":"b1d70c11c3f4f40a38aa817fc76bb88f74ae413e9c3a4157bf02d0b4ff09b5b8"}
-{"fn":"ymPowChallenge","args":["key_name-1:",7],"ok":"656c241678100ec9a2b7f0e930b2614b9963e8427f9a83b71e1ed39a9237024d"}
-{"fn":"ymPowChallenge","args":["",2],"ok":"b10aabe32a380c1ae27c43d24768b7732a673790c5b241ec53efc11dde3cae43"}
-{"fn":"ymPowChallenge","args":["emoji \ud83d\udc4d\ud83c\udffd mixa..b",-1],"ok":"6258454a56429f6d0711d77c110e36d0051f8bc076f539c9beabfed9c470eaa5"}
-{"fn":"ymPowChallenge","args":["a\ud83d\ude00b\ud83d\ude00c",-1],"ok":"440020187acd9c452c3c121094bb78dd0f7ead03cac6dce7076d9ac196b394b8"}
-{"fn":"ymPowChallenge","args":[":日本語のテキスト",2147483647],"ok":"90c2aabc1af64095894fc68a175b10b428130359ac0ef1a35aee22eb32c6678b"}
-{"fn":"ymPowChallenge","args":["a..b",2147483647],"ok":"8b562a9443a52a38906ad52a22a184138f489c0c47ed856d0248ff0c123b21f6"}
-{"fn":"ymPowChallenge","args":["日本語のテキスト",100],"ok":"312ffe4e8ccf23e80c6d12c9ffe200d76345b2a375f6131dccdd2ccf49414c38"}
-{"fn":"ymPowChallenge","args":["HELLOΣΊΣΥΦΟΣ",-100],"ok":"ede3808372818bd04a6e562267651d9117503f70fa5db7501900cdc841d38758"}
-{"fn":"ymPowChallenge","args":["",100],"ok":"f1fa250d3cc68d61b324139a6fe46a019570b43af25939d865e846949bf7ee22"}
-{"fn":"ymPowChallenge","args":["é",100],"ok":"e82ca50d3e9c2dc38a8489530f67e8fd04fd98e8587829dbf84ca488e183945d"}
-{"fn":"ymPowChallenge","args":["hello world",1],"ok":"154d0cb005b0827c6b4ecf3a22fb6ecae3eb872db05fd7759495e7f383165638"}
-{"fn":"ymPowChallenge","args":["\ud83d\ude00straße",1],"ok":"8a22a55bc75a63c75645826dba84d94504a5576c8c46c81eb7937edeb4df8099"}
-{"fn":"ymPowChallenge","args":["emoji \ud83d\udc4d\ud83c\udffd mixΣΊΣΥΦΟΣ",-100],"ok":"f2c9f8147b5099f2e487ba74e12c9533756d5939e5bac7112b91c44e7af0d72e"}
-{"fn":"ymPowChallenge","args":["a..b\ud83d\ude00",7],"ok":"ae586ec7cba46d59f20b0ff3c893e8d59729471101fd0d1e94efd00872c4afd5"}
-{"fn":"ymPowChallenge","args":["  padded  abc",1],"ok":"e7f477b336902adedc912b7107933266a00ed877710b7ffb9a448ab0d22bc9b8"}
-{"fn":"ymPowChallenge","args":["\ud83d\ude00",2],"ok":"97f543d5c11711f846a99e47a1f78df8b67a0e9be660b1262c2e23790ebb8813"}
-{"fn":"ymPowChallenge","args":[":",0],"ok":"e146c70564588b5578b8b36deec03f9c408c0bb623ecd37482d43060edbfb812"}
-{"fn":"ymPowChallenge","args":["",-2147483648],"ok":"9cc1252299cbbe58429b10e734c800ca566ffe1c1fcc78ab6879601b55bf8460"}
-{"fn":"ymPowChallenge","args":["\ud83d\ude00",0],"ok":"aaade6998085358e7caa844ce41738fc5028ae356a3fd9e0329d0fedd107c3aa"}
-{"fn":"ymPowChallenge","args":["ΣΊΣΥΦΟΣ",-2147483648],"ok":"c63793df6fe246321d64526512086f3cb28deedfe9d58639529c6b6f2b160323"}
-{"fn":"ymPowChallenge","args":["hello world",-1],"ok":"47b4fe8b712f709e791ed7a07cba7bb822b0a327dca2fc338ec835866c478436"}
-{"fn":"ymPowChallenge","args":["  padded  src/a/b.ts",7],"ok":"90752a73d0d2a9bec58021f081711386a5ad03f3a3cd05752091b5abcae307ec"}
-{"fn":"ymPowChallenge","args":["ns:key.path",-100],"ok":"a5917813392570a0ee388c44d540471843465234474b63fc0ccc59c4526b929f"}
-{"fn":"ymPowChallenge","args":["src/a/b.ts",42],"ok":"52695965e608cabba9c77da143a7b83b1122e68875f1bdbaf4fafd95c7f4196c"}
-{"fn":"ymPowChallenge","args":["./x/**/*.jsona..b",9223372036854775807],"ok":"ff0795baa6d36f69093d30ebfc46d12d0f8befdde2144b49bc5d98c39f6b7da8"}
-{"fn":"ymPowChallenge","args":["straße",255],"ok":"7a14653df42af87bfced4811bd4630b57d1a1f75da2165e3b58817c0589940b5"}
-{"fn":"ymPowChallenge","args":["hello",0],"ok":"5d693e5950d881cf332e48559c4d90d073748f0902e2e4dee838372cf0ed3cb4"}
-{"fn":"ymPowChallenge","args":["emoji \ud83d\udc4d\ud83c\udffd mix",9223372036854775807],"ok":"5844520c6b7bff858476ee013682b5e2f4ebf7e81c4c3ad0d0eeb932d2c67154"}
-{"fn":"ymPowChallenge","args":["./x/**/*.json",2147483647],"ok":"a1bf74ba02ea56b9cabf519e9b403be486e3abdda10b27b2c8c1ae755f784cae"}
-{"fn":"ymPowChallenge","args":["Hello World",100],"ok":"cbb75e4f9c923095b09dd1ba6e57302c5411a8f59e7d11d76cc437c24b8a2222"}
-{"fn":"ymPowChallenge","args":["tab\tseparateda",100],"ok":"53312f5a0004427592fa21852e642103b2e9da3b217caffa9ad4b9fe6cc28dc8"}
-{"fn":"ymPowChallenge","args":["HELLOa:b:c",1],"ok":"0d8e005e47447a3a891d4d2e90ccc876be84755a0778e6bfa30a418a147ecc00"}
-{"fn":"ymPowChallenge","args":["a:b:c",-1],"ok":"78179a81eb8f970ccc900e5f14fce104cfabdba1f7613c541df7964756c2bcd3"}
-{"fn":"ymPowChallenge","args":["a.b.c",-1],"ok":"1cf1a1a4bee6b68a243c929e216761b88fbee1af004e7d67428b18d0c6a244ca"}
-{"fn":"ymPowChallenge","args":["日本語のテキストHello World",2],"ok":"b77293563f092515a46e0138ea5d5dc6ef797ef6e2deb1f60f1f0597ecb7c00e"}
-{"fn":"ymPowChallenge","args":["a\ud83d\ude00b\ud83d\ude00c",1],"ok":"23770aefcf7c44718e4280d0606e7192f875ab35b7b5d1db506fe66369895efd"}
-{"fn":"ymPowChallenge","args":["./x/**/*.json",42],"ok":"2cd03f8a496c68d49d2ea70e6a4d077dbd2e47e4c83b4f4e4a670cf18daeb8e2"}
-{"fn":"ymPowChallenge","args":["line1\nline2",1],"ok":"0df39807a3c97a92efa3a075f7ad771b5f62f3afe0e4e3a0318c014ea362cece"}
-{"fn":"ymPowChallenge","args":["emoji \ud83d\udc4d\ud83c\udffd mixİstanbul",2],"ok":"d01131ded6a131758daf743744d5d532c77e459dd65b8c9cc303cae9dc2a701d"}
-{"fn":"ymPowChallenge","args":["key_name-1",42],"ok":"1c8dbb5cb4e9af24bf845d6327faf8a6a6ae51ee7db7a6d5fa383015b8494274"}
-{"fn":"ymPowChallenge","args":["emoji \ud83d\udc4d\ud83c\udffd mix",-100],"ok":"f2c9f8147b5099f2e487ba74e12c9533756d5939e5bac7112b91c44e7af0d72e"}
-{"fn":"ymPowChallenge","args":["key_name-1",7],"ok":"d651989e83865167c083e4483e147fd8e75b8db0aa63681e3d8a555cc56cd59c"}
-{"fn":"ymPowChallenge","args":["{name} has {count} items",2],"ok":"16cbaf478eefda12b62b2eccf07bf8882e37354797dba74ceb13dc8ca44a66b3"}
-{"fn":"ymPowChallenge","args":["helloa.b.c",9223372036854775807],"ok":"c7b1c37154f47035874892262d13346ea7eb78e57c5523982db288f8e73ae138"}
-{"fn":"ymPowChallenge","args":["straße",1],"ok":"b1091e72e11f8c21fc18140eef2c8393ce72192c5387c62e720519a04c88d5b6"}
-{"fn":"ymPowChallenge","args":["src/a/b.ts",-2147483648],"ok":"34d1859e5bd24bada9ce78d23af9f451d3f32819b5c33ad51803e5db05b0ddd2"}
-{"fn":"ymPowChallenge","args":["a:b:c",-2147483648],"ok":"dad44ad45d6f1d5f2b76fec9fb9bc379c7199471e97fddb8365fd107463f1614"}
-{"fn":"ymPowChallenge","args":["hello",2147483647],"ok":"8e3fb5e18f13900467a9aa30382a4101d2112306bb490715a1e3bf7394213aba"}
-{"fn":"ymPowChallenge","args":["trailing.",1],"ok":"0300726825cc28cb5073c9f4e6ae4159d75c03d711ac19ce82f9480c1b91109d"}
-{"fn":"ymPowChallenge","args":["{name} has {count} items",1],"ok":"c85b0d4a8b6acf1f8d480996ba55775a0ff0c7b67bd73bb5249071fc7ad964e6"}
-{"fn":"ymPowChallenge","args":["emoji \ud83d\udc4d\ud83c\udffd mix",42],"ok":"21bb4eae5084d5eb9d78e2e4bef9494101bc4701f39987c8539a9f5028ed222e"}
-{"fn":"ymPowChallenge","args":[":",-2147483648],"ok":"41c695a6dd3e0ea4a8efa4ff3986a9d6d5fa816c87ac8c6fddf905a60e399950"}
-{"fn":"ymPowChallenge","args":["﻿bom",255],"ok":"3fd4fa615ba3e120eb8062c211e1d117765d5dae58eafc3ecdcacd95a91262e1"}
-{"fn":"ymPowChallenge","args":["line1\nline2",7],"ok":"00dbf72a05836fcbe4b39bfd30b09ce3f51e258c5f780aa6bfdacbbacfb8bfa2"}
-{"fn":"ymPowChallenge","args":["abc  padded  ",1],"ok":"15cda43dd691721f3b36003aea8ca649ff2c989b8128af9ff62be4f743f758ad"}
-{"fn":"ymPowChallenge","args":["emoji \ud83d\udc4d\ud83c\udffd mixΣΊΣΥΦΟΣ",0],"ok":"305d15e7b4887dabc71e369ef7e19ea15fb525c2caf38c36f75d9c01e4235a8c"}
-{"fn":"ymPowChallenge","args":["emoji \ud83d\udc4d\ud83c\udffd mix",7],"ok":"cf269ff306bbc1bac7e45c4f74c6a08396c8ac32b569677cdc601c4195072f57"}
-{"fn":"ymPowChallenge","args":["a\ud83d\ude00b\ud83d\ude00c",255],"ok":"d6aa1b4590f5634935c6f88f56d8b2fdcba8f37ee16692fdd6add3bf052ba366"}
-{"fn":"ymPowChallenge","args":["",0],"ok":"9caac620e0b54b43120e8621904f541afe67d2e096b8f0a0f0c756eab26f6150"}
-{"fn":"ymPowChallenge","args":["İstanbulemoji \ud83d\udc4d\ud83c\udffd mix",0],"ok":"9e0145647b0c93197f4bb2fc587e8c49f7eae985e66ec4c2b736ff32dd34d52d"}
-{"fn":"ymPowChallenge","args":[".leading",9223372036854775807],"ok":"59abf6845451813daca28245f48a2b5049e53bd84af38491bc48b1a87c26764f"}
-{"fn":"ymPowChallenge","args":["ns:key.path",42],"ok":"13da7f48ea6f755eb325588c67ee2d5ca39f75e55badb63013bef6f37a9fff9e"}
-{"fn":"ymPowChallenge","args":["abc\ud83d\ude00",9223372036854775807],"ok":"22ddfbe4cd2094a3739e2563a90337210860b053099e57c123522a24730fb232"}
-{"fn":"ymPowChallenge","args":["a..b",-1],"ok":"3d42a8de1ba0b68d8155c1eca0ad00f2b24dedf353b6692df6a796f0d42f2803"}
-{"fn":"ymPowChallenge","args":["a:b:c",0],"ok":"7cab3e6e8e40cfb06c0748ba0f064fa39f41567e6dafbf26bc4a6b0554251417"}
-{"fn":"ymPowChallenge","args":["﻿bom",100],"ok":"5a3bd56f580b7e65400c894c64d75440d03715e89d224920a411a59f312d49ed"}
-{"fn":"ymPowChallenge","args":["a.b.c",255],"ok":"29a1c0f5daab5e3f031c41f5efc26e08665a46dd55fa72b843dbc7ba16e5cb3d"}
-{"fn":"ymPowChallenge","args":["a",2],"ok":"d28d74bbf7548fb7e14749e11ebd2887d1ea00aa3de1a9b17a9732cdad4a9a08"}
-{"fn":"ymPowChallenge","args":["é",2147483647],"ok":"0e3977995921697765657082e79f78639f53d0d1898a2091fa93bcb31f87cd43"}
-{"fn":"ymPowChallenge","args":["  padded  HELLO",42],"ok":"18066ebf82a3f8799a8a69f567ed9ef03c0a52197b18c45619a169a650747069"}
-{"fn":"ymPowChallenge","args":["a",2147483647],"ok":"c42762c0921414494926302788dcedbe9c0c4f6b94f01d2c1ddb96f2c9204959"}
-{"fn":"ymPowChallenge","args":["emoji \ud83d\udc4d\ud83c\udffd mix",2147483647],"ok":"ccdae3369adda6e1bc3116fbd4510dbe8d9cc757b169478a33a8d470a73433ce"}
-{"fn":"ymPowChallenge","args":["src/a/b.ts",-1],"ok":"292fe86af9c4fcdf148d9e26655e36c7341c1e937ad48d06339045839f0d410b"}
-{"fn":"ymPowChallenge","args":["straße",7],"ok":"cf037e2d812aae7edead60ed42aac0f99dc150c5414ad765e899ebb491d5b88a"}
-{"fn":"ymPowChallenge","args":["abc",2147483647],"ok":"5e5afa86a0e043413fb48082d58bf7f6866df5ba6d973a4d6de59c71b36b1b4f"}
-{"fn":"ymPowChallenge","args":["src/a/b.ts",0],"ok":"4119c7626a6d09c63cf5cc5d8500effc4a90cad277a9100f947108dea4f2f35d"}
-{"fn":"ymPowChallenge","args":["a.b.c",7],"ok":"674a225d87a6bcb7646e3520fd9aff7d1a68e2f86376e35b22bbff4a8d175e95"}
-{"fn":"ymPowChallenge","args":["straße",-100],"ok":"63677a7b1ed4472c3997fa956025175f41b96e41a829a25dd71f0161315534d4"}
-{"fn":"ymPowChallenge","args":["İstanbul",0],"ok":"94581c1173eea65226054fd2b4640d01bcb5c177844fe8b7f04fe14515525870"}
-{"fn":"ymPowChallenge","args":["é",-100],"ok":"7064ccdd574eb8da32cc333064773cd1b87b23c40ce3d679570d12623155c2a5"}
-{"fn":"ymPowChallenge","args":["emoji \ud83d\udc4d\ud83c\udffd mixa:b:c",1],"ok":"386de045d09953dca490dca1a03575c7dab14124d0841bc4af0572a4c5684c0d"}
-{"fn":"ymPowChallenge","args":["hello world",255],"ok":"7a987a91b1e1fc373ef69c42760f02b8ff43fc8be3fb7dec44409ddbb2b8040f"}
-{"fn":"ymPowChallenge","args":["İstanbul",-100],"ok":"bc3ef4e8cded60a527811910d6bcf7474dbcd38da31323f6e417b9d5427d8649"}
-{"fn":"ymPowChallenge","args":["﻿bom",42],"ok":"27ca7763e3265aff45ad991c85b99eea21d1122e39632b3d5702b9490bb56dc4"}
-{"fn":"ymPowChallenge","args":["ab",255],"ok":"e912f2e682854568270436f663426c7f4eba832ec349a54a6ffde9fa16f0c8ba"}
-{"fn":"ymPowChallenge","args":["a.b.c",-2147483648],"ok":"975590c3b48c3d8cf5dca16fad9700e388a1b430e6451e749c8a4471b02ade15"}
-{"fn":"ymPowChallenge","args":["﻿bom",0],"ok":"6ba0f7e4ec561c122019864a43bf19955afe532a3376fd16194ec3371584a8ec"}
-{"fn":"ymPowChallenge","args":["Hello World",9223372036854775807],"ok":"d54acc031d1a192750d6066063e9a4f85c468f8f48269eb5c869f2ce84900c4a"}
-{"fn":"ymPowChallenge","args":["  padded  ",-100],"ok":"cb487b503f11cc23fa3a5bc1397f8535816c8243a0faccfb8f9c1499b13188f2"}
-{"fn":"ymPowChallenge","args":["ns:key.path",9223372036854775807],"ok":"73b2cdbba39e86947c4aaec6b5d65204f0bb699560df3372d8543dea369c5944"}
-{"fn":"ymPowChallenge","args":["a:b:c",42],"ok":"f62e8b5d6c838589609e33cb1c3569584ef9a0630693b853542a7a04151dd227"}
-{"fn":"ymPowChallenge","args":["trailing.",0],"ok":"67f18c28928faeee898c6137da89824024f3e68f66239f9f5e0ee7189f34c2d9"}
-{"fn":"ymPowChallenge","args":["tab\tseparated",2147483647],"ok":"9def63ba8c5d9a8b64fa3f47cd38a94268cac7da4f909e7f0676046fdd3aa34b"}
-{"fn":"ymPowChallenge","args":["{name} has {count} items{name} has {count} items",2147483647],"ok":"0c5c1182a8c7be3686cf766ec15161764c48ad716e3a3f2c02af2666ea7d2631"}
-{"fn":"ymPowChallenge","args":["key_name-1",2],"ok":"525740937b6b6eb440b1f76ad86d2e5554c05ea960f3947f4a34253ef5026ead"}
-{"fn":"ymPowChallenge","args":["{name} has {count} items",42],"ok":"35d40ecae77e621402aa9ce400d9ef930dc51d1639f093a23581470700d6ca4d"}
-{"fn":"ymPowChallenge","args":["\ud83d\ude00",-1],"ok":"88d1d70b76b9442b94c87c70e5eac8cd0e3b421709f56e69ba0f41b99d0148c0"}
-{"fn":"ymPowChallenge","args":["trailing.",42],"ok":"1981c5cd409fcebec649f4523b792ba1b52c31fe02a2a9ac15599df45882ac5e"}
-{"fn":"ymPowChallenge","args":["  padded  ",42],"ok":"b243f4e1bfc3be685106c77cfdc5a2c12dac7ca5e85aba1ed8a941de27b3aebb"}
-{"fn":"ymPowChallenge","args":["a",9223372036854775807],"ok":"ee22cf2df1dd67ea89f551dc6b9750ad2ba5571b847146b3921085804fae73c5"}
-{"fn":"ymPowChallenge","args":["trailing.{name} has {count} items",-100],"ok":"9edafcaf445d1dc465cca6669121d8bb7dbfb3928b68ff2f029700c20bc37a78"}
-{"fn":"ymPowChallenge","args":["日本語のテキスト",255],"ok":"821b0fdcfa7e092e912f4b43aadef3b3722aaeccbaace1759dde168d1aa535f3"}
-{"fn":"ymPowChallenge","args":["key_name-1",0],"ok":"a0a0ca1f87af967935ad7a1e3f37c26d15d64c52b72850d05259722a2898bf84"}
-{"fn":"ymPowChallenge","args":["trailing.ünïcödé",-2147483648],"ok":"21478b3df992457ab41ce02ced9bed58650e9a32726d49fb28cd25785f9e8018"}
-{"fn":"ymPowChallenge","args":["a.b.c",100],"ok":"16286e6e46eda1c50e3070141d8b6659a962440ac2ea9c24024fe49932df24e3"}
-{"fn":"ymPowChallenge","args":[":",-1],"ok":"ec9f309a1eb6b57578068c0ac9309dece4bd9b6d5e1985ae3ddafc717f09463d"}
-{"fn":"ymPowChallenge","args":["é",42],"ok":"3e18c3889f0c2d814fc6414a290815bd40b435ce67b5453fa7f0de8a699e3d8e"}
-{"fn":"ymPowChallenge","args":["ab",42],"ok":"a856e0ed7e537930620e1ff42a8c5db6499b41edc9a3ec899096972df3528d6d"}
-{"fn":"ymPowChallenge","args":["héllo wörld",2147483647],"ok":"d991529920b1afbe4ef3b2935d3a2a116a04048313dd1a60650198c03db58d43"}
-{"fn":"ymPowChallenge","args":["\ud83d\udc4d\ud83c\udffd thumbs",2147483647],"ok":"9d95fa82a9b23eab123c4f04d1e16b48931c628014720426c64a94bb33e7177c"}
-{"fn":"ymPowChallenge","args":["日本語",2147483647],"ok":"16015b676919bf91e65f610b1ee4f57c2d99864783ec3f9511e15b986b3234b8"}
-{"fn":"ymPowChallenge","args":["",2147483647],"ok":"1dd6107041e0a0ca5ae0e2e1068068486f5f66da38745197c48eb710ae2812e1"}
-{"fn":"ymPowChallenge","args":["İstanbul",2147483647],"ok":"418e029c946d5401b7d9aa4aabdade1e1b7e9c25b6c888d239a4472340a8700a"}
-{"fn":"ymPowChallenge","args":["straße",2147483647],"ok":"291beac7ff2da6a80886bee8b7a1f28a0f81289bb634bdf14a2a1325e1149ef8"}
-{"fn":"ymPowChallenge","args":["ılık ırmak",2147483647],"ok":"8207e95281e683e03fe55a4d91a4297e963bd427f7a27d000fbde06b63271ea6"}
-{"fn":"ymPowChallenge","args":["\ud83d\udc68‍\ud83d\udc69‍\ud83d\udc67 family",2147483647],"ok":"bee9133e8c18dab04146c30f71ab10ba420e0ec2cfc69628c4a8e20a37f75b35"}
-{"fn":"ymPowChallenge","args":["a b",2147483647],"ok":"c001be28b430b5a976adda4c370f8b3e4e83bf3611db4cf105672b58a5e5aa8a"}
-{"fn":"ymPowChallenge","args":["ΣΊΣΥΦΟΣ",2147483647],"ok":"050d8a3d020c50d37efabdc8ca0418a25ab788f5113d412488a90cc9c1e37510"}
-{"fn":"ymPowChallenge","args":["a\ud83d\ude00b",2147483647],"ok":"4abd325171b47854afc59666b275b1bcd6d5e0e6ca5acd038597e9a3a88e9d19"}
-{"fn":"ymPowChallenge","args":["﻿bom",2147483647],"ok":"1416c4be81697cd84a32cf1dfbd7fb04ec6325e9cdfae949ffd782052f590112"}
-{"fn":"ymPowChallenge","args":["a²b x½ y①",2147483647],"ok":"4fe0fff44397c6f3b6bd58cf58ecf817febae615816d680af65256f5f5edf0be"}
-{"fn":"ymPowChallenge","args":["aⅠb Ⅻ",2147483647],"ok":"08ae539f72108598151cd6f893461b9e2b7a6bad132d7864d1bb92470e80dfe0"}
-{"fn":"ymPowChallenge","args":["a\ud801\udc00b \ud835\udc00bc",2147483647],"ok":"bda7f6005bf56635ce0c33d8dfcbf7fbe4fe7e4454759f9d016535458c2c36a1"}
-{"fn":"ymPowChallenge","args":["कि ٣٤",2147483647],"ok":"96bb9b90e31403d3cf23185463ea27975d1eb2b48981ae9871f033458b356f0f"}
-{"fn":"ymPowChallenge","args":["a\ud83d\ude00b\ud83d\ude00c",-7],"ok":"f17557744d5bb25dd3cf05b61d7238d5635533512488a84b8314f4ea46bbe5fa"}
-{"fn":"ymPowChallenge","args":["a\ud83d\ude00b\ud83d\ude00c",0],"ok":"89e7cd623b3b8f5ff8172436cf33c61bcf78bfb0dfd0d1d9e213381cf6685199"}
-{"fn":"ymPowChallenge","args":["a\ud83d\ude00b\ud83d\ude00c",2147483648],"ok":"c5e52f411a82f4e74e91497b8136cc7569e2f7369dba9a597340ea823aa2e0da"}
-{"fn":"ymPowChallenge","args":["a\ud83d\ude00b\ud83d\ude00c",-2147483649],"ok":"ac3f7f729f92b68934d6f1133db880d06cb7446aede2db3cac70aa8a793c8196"}
-{"fn":"ymPowChallenge","args":["a\ud83d\ude00b\ud83d\ude00c",9007199254740993],"ok":"1475b5e7b2701f31e109e10e827489b0392243445b72ea253209495e8bbe979f"}
-{"fn":"ymPowChallenge","args":["a\ud83d\ude00b\ud83d\ude00c",9223372036854775807],"ok":"281d7d2f5473fd1072a868f2aca3153a0ea48192990c7124698985ed0878b519"}
-{"fn":"ymPowChallenge","args":["a\ud83d\ude00b\ud83d\ude00c",-9223372036854775808],"ok":"584d301baaf15b865eda7363da88afa59be541863420599b661a9d15096625b1"}
+{"fn":"ymPowChallenge","args":["a\ud83d\ude00b\ud83d\ude00c",2147483647],"ok":"c482a35c1187e003a37504b1ea1f99d85c093fd8a2afcd38618c392a40be0884"}
+{"fn":"ymPowChallenge","args":["a\ud83d\ude00b\ud83d\ude00c",42],"ok":"66d4ac1433ff00f375e2826d0a8ade247e287441a9ca74228b2276ad7c18da9a"}
+{"fn":"ymPowChallenge","args":["\u03a3\u038a\u03a3\u03a5\u03a6\u039f\u03a3",7],"ok":"2faa99505d1e2847303f257b0aa4e3b5d18f2e60e17744707d07549c95488373"}
+{"fn":"ymPowChallenge","args":["src/a/b.ts",2],"ok":"1bf37fc530a4f99cbb3062d20d2ef0a336f328963108f44825f218b5422cf4f3"}
+{"fn":"ymPowChallenge","args":["\u00fcn\u00efc\u00f6d\u00e9",2],"ok":"6c13097a1c81d320219ac0efa8e6cae7d59bfa01d0c9be16fde2e4626c6afe4a"}
+{"fn":"ymPowChallenge","args":["a",7],"ok":"629a9843d7815da9695cc95948681b26cba59b1c4c556620f30e486dd0a62657"}
+{"fn":"ymPowChallenge","args":["\ufeffbom",2],"ok":"65b855690ae1ea2114a873057104864ec14b84caad90997bf9c0302a0b713efb"}
+{"fn":"ymPowChallenge","args":["emoji \ud83d\udc4d\ud83c\udffd mix",-1],"ok":"a139a613365d300215902ff44238b3dad45675860a678e9d15b29b09d8f7041c"}
+{"fn":"ymPowChallenge","args":["  padded  abc",100],"ok":"161156b6da30f8c721b2de8f7bb5efca456a641ee36510a2310c834ce898e0d0"}
+{"fn":"ymPowChallenge","args":["",-1],"ok":"7a6bdd06baa8a8b25e00931fa09b22abc1d7521c62cbb34d7857d64c14afbd2a"}
+{"fn":"ymPowChallenge","args":["\u65e5\u672c\u8a9e\u306e\u30c6\u30ad\u30b9\u30c8",-2147483648],"ok":"fefae447ba44d66e30ab18781fffda64fe328992357d50a1c3ec409d90d648c1"}
+{"fn":"ymPowChallenge","args":["",9223372036854775807],"ok":"fc2e2f2bff4ede085b655e8e9fbcceb75ca66847c962a218fa1e484a97bb6fc8"}
+{"fn":"ymPowChallenge","args":["Hello World",2147483647],"ok":"b7a52f5cae4530fa4dd7c8a9f579f94b16e363190a38191ed68a6e7df6d5965c"}
+{"fn":"ymPowChallenge","args":["emoji \ud83d\udc4d\ud83c\udffd mix",-2147483648],"ok":"ad44ea71a8acf87347fcdac6946c5fc29f513dea1ac0b4ac0748b8179bea992b"}
+{"fn":"ymPowChallenge","args":["tab\tseparated",255],"ok":"8a9107b8f471a3de897384e045270e660293fdefa531a1edd1bc7d8dd90e180f"}
+{"fn":"ymPowChallenge","args":[".leading",2147483647],"ok":"f4fc4f8b392ca7d44469731d6e9836ad404bac0c96e03e395e92c1a16cebbad1"}
+{"fn":"ymPowChallenge","args":["",-100],"ok":"b7818630d54699f7fbefc78ee046673dc313ce763b6e293e723216141757b2aa"}
+{"fn":"ymPowChallenge","args":["e\u0301",255],"ok":"7e1538424eb3f9597dfc47001ff5374c20db2ae527a944ab5d7aa091f3ce6f57"}
+{"fn":"ymPowChallenge","args":["HELLO",-100],"ok":"aefaea5e3de78b255e01d076daaaf93c6d9c27684c81da5872454eb108c49137"}
+{"fn":"ymPowChallenge","args":["\u03a3\u038a\u03a3\u03a5\u03a6\u039f\u03a3",0],"ok":"5c929909c4a112743507411cb92443e005144f7193d122b5dc3f7c30ef8fa20e"}
+{"fn":"ymPowChallenge","args":["HELLO",42],"ok":"a0cf5a16d4826e2390571ba59b2ed8b9575279e1c4c3c800ef8e3b0a78f93d95"}
+{"fn":"ymPowChallenge","args":["\u65e5\u672c\u8a9e\u306e\u30c6\u30ad\u30b9\u30c8./x/**/*.json",255],"ok":"e184790d7eee86ff0557d360c7a24328f229101ec272fc62c39333ef8a57ecfd"}
+{"fn":"ymPowChallenge","args":["",42],"ok":"5df82242277b23d44e3077d0a6b7d9e2f02e48680ce78f22c152f2315d1e2fe7"}
+{"fn":"ymPowChallenge","args":["./x/**/*.json",255],"ok":"2a6f6a24ddfa279da9d3e64f588e235a29bc426b6152323acbcae2785a59c942"}
+{"fn":"ymPowChallenge","args":["\ud83d\ude00a..b",255],"ok":"a123734b37839193cd6a06c7322138db2f47f69f10324e020bde983ce404f944"}
+{"fn":"ymPowChallenge","args":["trailing.",100],"ok":"9d1362d358fe0f73e3122678de711bcdcf3e0342ffdc46fdede9a33baa051b60"}
+{"fn":"ymPowChallenge","args":["hello world",2147483647],"ok":"b952c4540a3db69aeefc29ea807f21daaf6be792a4e1ac95384508b2da620dad"}
+{"fn":"ymPowChallenge","args":["./x/**/*.json",-1],"ok":"cbfcf280d5e21dc8214987df09ab2c76960760f56db5d12115dcd84fd904f2c3"}
+{"fn":"ymPowChallenge","args":["Hello World",42],"ok":"6d7667b16435c7a84463b20c71214fcd652a802dfd1b62c8b3d7a892301a9fc7"}
+{"fn":"ymPowChallenge","args":["src/a/b.ts",9223372036854775807],"ok":"cec0e4d4b9acda167d5fa97d086698cd0ff7792cf1870b30bd3e64d9eb5432c1"}
+{"fn":"ymPowChallenge","args":["a",42],"ok":"2b1c4c22d987c2e58baf04afaab83eacc9023a85ed887e3a86f39b1feaa04d20"}
+{"fn":"ymPowChallenge","args":["\ufeffbom",7],"ok":"00dca78b36b22c0c3e8e4481a271fdab734d206ea06751e0eb54a4400999bd1f"}
+{"fn":"ymPowChallenge","args":["abc",42],"ok":"157e12851e228408c528a14d7bd4ad1dc4329a909c1b1e7b10a38d0971eb357f"}
+{"fn":"ymPowChallenge","args":["tab\tseparated",100],"ok":"2aef2a2295cdee60ff2f489916b09a0b604b37868842fb649e00204eb73cdb46"}
+{"fn":"ymPowChallenge","args":["\ufeffbom",9223372036854775807],"ok":"a9d0db10e9dd4e2ac808488f0f7c0cb1057adc38ab77fe9140c72a579e565c21"}
+{"fn":"ymPowChallenge","args":["emoji \ud83d\udc4d\ud83c\udffd mix\ud83d\ude00",7],"ok":"69a54e2d8e97e5ea7c4a754f6e3671c65967f20f6571ca7429df010cb8025686"}
+{"fn":"ymPowChallenge","args":["./x/**/*.json",-100],"ok":"a8cebd52c7e8d5b813784de047222d0030ea969a1a098e7e0406940cab932113"}
+{"fn":"ymPowChallenge","args":["abc./x/**/*.json",255],"ok":"5b139574bc47866931472eec42be9e474402bae2ae7e31dae234f50f6a22cfd6"}
+{"fn":"ymPowChallenge","args":["a..ba..b",7],"ok":"bd83c2867fb3ffe0028ce700a9352a68d1021f5ba3c8299ceb67242a57b5938c"}
+{"fn":"ymPowChallenge","args":["trailing.",2147483647],"ok":"9ea2c6bc786a33c1c16e06c99f4b53e1c29a70915e97b28c98880a655ad0bfd5"}
+{"fn":"ymPowChallenge","args":["line1\nline2",9223372036854775807],"ok":"afd4d2bb26e3e2639fff499120244fff5f3b5e005d1aa8eab10a6ff8d8ffe2ea"}
+{"fn":"ymPowChallenge","args":["\u0130stanbul",255],"ok":"bb32bb86c6434263c7cf04512a1353d186ce6cae7423152e9a638efb371bb60f"}
+{"fn":"ymPowChallenge","args":["{name} has {count} itemsHELLO",-2147483648],"ok":"8c624b6a02e4f296b40e37beb8080651c417feb132933cc259cae21352facec1"}
+{"fn":"ymPowChallenge","args":["{name} has {count} itemstab\tseparated",9223372036854775807],"ok":"6516a8bf0aa07f590ba86782492d87038f3a791109c07bd08d217655e8d6d659"}
+{"fn":"ymPowChallenge","args":["stra\u00dfe",-2147483648],"ok":"0d5024c6c54f79a521d34548f70f1107c532b5b4bd77b906d6ef48a94396cf27"}
+{"fn":"ymPowChallenge","args":["a..b",100],"ok":"dfc694ed497799e213ac0faa684021c5be82618828b89825e924ab7a0d304fc2"}
+{"fn":"ymPowChallenge","args":["a..b",2],"ok":"7bff46f452b2bbe8a4c797c2331973cb4c8119d292c700e5881b186115349992"}
+{"fn":"ymPowChallenge","args":[".leading",42],"ok":"ceee72296de930db60fbac3385d51bfe6ad55d259fa5564d1aef446956025183"}
+{"fn":"ymPowChallenge","args":["ns:key.path",-1],"ok":"054816375571309b93a32122c39379f5e7dcdb89ca1dce69bd50a5a26cbe3383"}
+{"fn":"ymPowChallenge","args":["trailing.",7],"ok":"91b497b390c2499969ee74b935cdcaaf32a1f55ece9227fae30a5f509ba61b0d"}
+{"fn":"ymPowChallenge","args":["a:b:ca\ud83d\ude00b\ud83d\ude00c",0],"ok":"51774e65884d346b723075413648dc377f115aa9dd042a284b4f4a79d466abda"}
+{"fn":"ymPowChallenge","args":["\u65e5\u672c\u8a9e\u306e\u30c6\u30ad\u30b9\u30c8\u0130stanbul",9223372036854775807],"ok":"92cf02ead32d932c90d92cdf171f29d7d3dfc1e4f3f0fdaf8de032688052464b"}
+{"fn":"ymPowChallenge","args":["a\ud83d\ude00b\ud83d\ude00c",-2147483648],"ok":"4427794fd49e13486f4b4f9a94cc3060600dc65a047a90e2605cdef83b82ef7b"}
+{"fn":"ymPowChallenge","args":["\u65e5\u672c\u8a9e\u306e\u30c6\u30ad\u30b9\u30c8\ufeffbom",-1],"ok":"a2f5718cda8b539418c2471a4cd37ef08c018f4e57b2e2466b7515feb3b4b6cb"}
+{"fn":"ymPowChallenge","args":["\u00fcn\u00efc\u00f6d\u00e9",2147483647],"ok":"687fce070709838c4169e005fc760d33e07953d3c6e39710b75ac2c3122dfc3d"}
+{"fn":"ymPowChallenge","args":["abc\u00fcn\u00efc\u00f6d\u00e9",-2147483648],"ok":"4862523d034fcae8a8cbe4d61b5ea0408a41a0196c1056d8340515f397627d0b"}
+{"fn":"ymPowChallenge","args":["a",100],"ok":"0f2f375143702d60d5c47cf019418c24063a3f7ff3870548877259984d843960"}
+{"fn":"ymPowChallenge","args":["\u00fcn\u00efc\u00f6d\u00e9",255],"ok":"2c0515c807b492c39e9731be4f70fcd6171c3e59cb21d876125023f312402f41"}
+{"fn":"ymPowChallenge","args":["\ud83d\ude00",7],"ok":"c8b72a181908ea4642d574bda2271d5e5bba71681cabe0a51a299ffb0fedf3e7"}
+{"fn":"ymPowChallenge","args":[".leading",2],"ok":"c669a3f33c1162d2dc0b91ac72efadf12bdce3ca0d42b91d7eb1e584e161f6b4"}
+{"fn":"ymPowChallenge","args":["a:b:c",100],"ok":"a6a416c3963ec1ed5037719c7b36b66114f88fd445744dacca346563b2ddd218"}
+{"fn":"ymPowChallenge","args":["a\ufeffbom",2],"ok":"b5400d328670f37b84222c1d6cac2af586282c90542ce0c67ff3bae42b7b7d99"}
+{"fn":"ymPowChallenge","args":["\u00fcn\u00efc\u00f6d\u00e9",-100],"ok":"13fbf4ea109eb88f96efc9ad40762beaf8c24c919e3e2e8978a1c1a5068883bf"}
+{"fn":"ymPowChallenge","args":["HELLO",0],"ok":"b801b70e271bc44c7d07447eb508c445d9a930384d93b86b33ec54c5bdd05406"}
+{"fn":"ymPowChallenge","args":["line1\nline2",42],"ok":"271172e28b0124fba930ea1aedf879f643e3ca8a509cd0632195939553e2fbd0"}
+{"fn":"ymPowChallenge","args":["a..b",0],"ok":"526f2ca832edbd10442121ca7e78dcd2691dd4a4974f3a4a7351e37ae47da031"}
+{"fn":"ymPowChallenge","args":["\u0130stanbul",9223372036854775807],"ok":"343fa8124e2c2dfaad14fbb5b2c5347ddc6fca0abb8724574b1b2f5ab25f2d30"}
+{"fn":"ymPowChallenge","args":[":",9223372036854775807],"ok":"6b4ac4568054d794c473b9516aa6bbcd00e417d4bfb3f49dc5e630268a2a9617"}
+{"fn":"ymPowChallenge","args":["key_name-1trailing.",-100],"ok":"b8a15c6bf6b872e8f52b26897c69fb8cd66111c1c5b3b96744c02dbd2caa3cfd"}
+{"fn":"ymPowChallenge","args":["\u65e5\u672c\u8a9e\u306e\u30c6\u30ad\u30b9\u30c8",2147483647],"ok":"ed4266c4963c0115e0a4d70d70ed10384b425b6f7ba4389840e67b2719b6528b"}
+{"fn":"ymPowChallenge","args":["trailing.",2],"ok":"ba65dd7d689d7f38292e8522886e3f1631c9739658625a6717c282dbfe9260ad"}
+{"fn":"ymPowChallenge","args":["abc",255],"ok":"96a99454b5bb2ab18193659b072356960fb7d2bcb3d679abddf30f139ec40ea8"}
+{"fn":"ymPowChallenge","args":["a\ud83d\ude00b\ud83d\ude00c\ufeffbom",9223372036854775807],"ok":"9998b283d422bf19140ec5b3a9da2f9d65dde673dde01643b1e84947c1ad385f"}
+{"fn":"ymPowChallenge","args":["tab\tseparated",-100],"ok":"fdb1d9ecbf10437d93bd2dd35b74ee0165b083e1f353c1bf7bbf433aa013cba2"}
+{"fn":"ymPowChallenge","args":["a..b",-100],"ok":"e632e7a886de83ac513e867513556cae438370625e5cc99dc6594d182c1ed49f"}
+{"fn":"ymPowChallenge","args":["ab",1],"ok":"dbb4428d025ac1f6356e37514ab960749e7489520fe52ff4ec0cac5ea2e41b1a"}
+{"fn":"ymPowChallenge","args":["key_name-1",-100],"ok":"049ea4fa9ad1a5e7cc89b56cbcfc1ce23d22c11c36fd16fa0d1d31ce5820477c"}
+{"fn":"ymPowChallenge","args":["\u65e5\u672c\u8a9e\u306e\u30c6\u30ad\u30b9\u30c8",-1],"ok":"9361bdb0fc9f5d3a829a0f1016689578c47bb838ef3c8c4fa8567abe567b9177"}
+{"fn":"ymPowChallenge","args":["tab\tseparatedhello",255],"ok":"8a9107b8f471a3de897384e045270e660293fdefa531a1edd1bc7d8dd90e180f"}
+{"fn":"ymPowChallenge","args":["line1\nline2{name} has {count} items",-100],"ok":"a54487126e50e97802ad8b9a217c0ff4813efcbcff665219805377e18daa2832"}
+{"fn":"ymPowChallenge","args":["hello",-2147483648],"ok":"3115206de05ee453321a92d8d4cb7c04539a8bd37b2ae22efc591a2837a3614e"}
+{"fn":"ymPowChallenge","args":[".leading",1],"ok":"5ce462a8927eaeee9f19c39ff057f0b484400f8d748841f5a6be9903064ebceb"}
+{"fn":"ymPowChallenge","args":["./x/**/*.json",9223372036854775807],"ok":"6cc1f10b517ea743f3ef88f59ace8d75f584cce617ebef312e79be6128304b60"}
+{"fn":"ymPowChallenge","args":["src/a/b.ts",255],"ok":"2d9ca0710057a73225340dea14921efdf61ddb821612b021f810f584d6954fdf"}
+{"fn":"ymPowChallenge","args":["  padded  ",-1],"ok":"84707d93ec185317ba1664e42c62e10b7d746b958d20fe769f352c620a7bbc4c"}
+{"fn":"ymPowChallenge","args":["abc",9223372036854775807],"ok":"a2a2c155995a88bbcfaeb564eb318b99ddc94579d273a9c4193ceb60d5d799a4"}
+{"fn":"ymPowChallenge","args":["hello worlda:b:c",255],"ok":"426d8a833297d73a4c90ea25ba4bacef4456b86d1473a74aa149ae6ad1bdb589"}
+{"fn":"ymPowChallenge","args":["a",-100],"ok":"c115411db91586f0ea3e26a8d62d1d3b3b62ff6f6dd3090d96d759a004424516"}
+{"fn":"ymPowChallenge","args":["  padded  ",100],"ok":"b0b98009d572c475030700c5e2eae836b8a058a00795900f4d6ad862b874471d"}
+{"fn":"ymPowChallenge","args":["hello",100],"ok":"cac4572bb9a063022f75ca3631ca22b99ce45605a914fdeb3d6051261f0a2e17"}
+{"fn":"ymPowChallenge","args":["ns:key.path",-2147483648],"ok":"c3ff487800f2b1401f75a94e39b8cb55b5ef0ad000214c8935f1c7ffa536188f"}
+{"fn":"ymPowChallenge","args":["trailing.",-100],"ok":"0b9f8028e56f0c8d73f3d50c0c38d4aa1dca5942a8feb8fb6baea53bace0feeb"}
+{"fn":"ymPowChallenge","args":["key_name-1:",7],"ok":"ee4b9be66a50e0d22c1270ca1591254ea1ea9c53754b42e0b1ae7264b06b7dbc"}
+{"fn":"ymPowChallenge","args":["",2],"ok":"db2b529d2672ed4be3879ffa52114491e6529675b22c8c9958a135eaf0025bfb"}
+{"fn":"ymPowChallenge","args":["emoji \ud83d\udc4d\ud83c\udffd mixa..b",-1],"ok":"a139a613365d300215902ff44238b3dad45675860a678e9d15b29b09d8f7041c"}
+{"fn":"ymPowChallenge","args":["a\ud83d\ude00b\ud83d\ude00c",-1],"ok":"c26e6813d50be6b497a67a72c45c7014fde0d4e495ccb188708d8ad8d95fbf0b"}
+{"fn":"ymPowChallenge","args":[":\u65e5\u672c\u8a9e\u306e\u30c6\u30ad\u30b9\u30c8",2147483647],"ok":"dc8842d559fb8a13bfb7e046f4037518a8aed7c5c7621cc613ab1a47d6305f69"}
+{"fn":"ymPowChallenge","args":["a..b",2147483647],"ok":"232a03b4b008c774d7f91247e27cf19c943d2bb624a8828f3e6bb4ddca6078b7"}
+{"fn":"ymPowChallenge","args":["\u65e5\u672c\u8a9e\u306e\u30c6\u30ad\u30b9\u30c8",100],"ok":"0204a217563e038169797ef2be9d0df674b25985e7585145851b7d6eee0d8029"}
+{"fn":"ymPowChallenge","args":["HELLO\u03a3\u038a\u03a3\u03a5\u03a6\u039f\u03a3",-100],"ok":"8010ebc3f882b7a622f0bdd6893ceffa3cfe6ad3b2bb545cb1e58e0c9fddba3b"}
+{"fn":"ymPowChallenge","args":["",100],"ok":"7ff2d973a501b0960725bb95041b4d7712d81170443d35a3c7207441d8762d01"}
+{"fn":"ymPowChallenge","args":["e\u0301",100],"ok":"664c07430836a7faeae66280e93ce5c9cec16ae0d83bdb6e1f10df8efad78253"}
+{"fn":"ymPowChallenge","args":["hello world",1],"ok":"e4ffa8d935e907466e856485b6bf10afe39d4378c03d9cb12e38731122c6c28e"}
+{"fn":"ymPowChallenge","args":["\ud83d\ude00stra\u00dfe",1],"ok":"f8f58dd5c3441daa3cbcdb2af9effcde285eceb05678da9bb33232ac0bab595d"}
+{"fn":"ymPowChallenge","args":["emoji \ud83d\udc4d\ud83c\udffd mix\u03a3\u038a\u03a3\u03a5\u03a6\u039f\u03a3",-100],"ok":"c0dadd7b10a0a9c4d9d163c3a813324538fdd599dec4076f19b17589fa80ff38"}
+{"fn":"ymPowChallenge","args":["a..b\ud83d\ude00",7],"ok":"9778bb3b543b7eeb061e289bfa88b1e5edbbbb1de910061bb0b7aedf3fd40e1c"}
+{"fn":"ymPowChallenge","args":["  padded  abc",1],"ok":"e7714fd20399a97c321e2bba04ec0228bf0329a48c0609577b039e86aa871cff"}
+{"fn":"ymPowChallenge","args":["\ud83d\ude00",2],"ok":"5854de28997b0550d29ef241302e12b3ce4719e5d0b5ede5cac2e3d2e12e17a2"}
+{"fn":"ymPowChallenge","args":[":",0],"ok":"a73b4e632dc6b719fb52fdf23477023111037a5cb8f7ef9ec2571a6d0b4d480f"}
+{"fn":"ymPowChallenge","args":["",-2147483648],"ok":"d5b9e511329131b334a75aaac24999895f80c7e4c8eb6f51dadaa2f9d8484fd5"}
+{"fn":"ymPowChallenge","args":["\ud83d\ude00",0],"ok":"f38e20988ea752ca8024b850bd42d74540c88df696389c3674b3bbe26a3829e1"}
+{"fn":"ymPowChallenge","args":["\u03a3\u038a\u03a3\u03a5\u03a6\u039f\u03a3",-2147483648],"ok":"6a05fb83a2a517e2f1038c447aa4835da5a35f7812bd360da6fc1f19ee31f576"}
+{"fn":"ymPowChallenge","args":["hello world",-1],"ok":"916709aca822db9eb8fbfa2fac2a85ee5b020e6cdcda6e347e29c8331666c620"}
+{"fn":"ymPowChallenge","args":["  padded  src/a/b.ts",7],"ok":"d81c10f326d47535272a3c4a44a91ec5025541af142dc5135f6e8956bff3f182"}
+{"fn":"ymPowChallenge","args":["ns:key.path",-100],"ok":"f294307eff8bd53c629120daf4b87ca15ee9dba1f9be3ec2c928361a9636c648"}
+{"fn":"ymPowChallenge","args":["src/a/b.ts",42],"ok":"2c9c860d7c13cf8c56b0c49a39c0dbe9d5cf266f65990f82f68870f2ac640604"}
+{"fn":"ymPowChallenge","args":["./x/**/*.jsona..b",9223372036854775807],"ok":"6cc1f10b517ea743f3ef88f59ace8d75f584cce617ebef312e79be6128304b60"}
+{"fn":"ymPowChallenge","args":["stra\u00dfe",255],"ok":"6df430d690d18cc666a7669275127a7f52f0d7358b54514f20e6a140eb0ea0ca"}
+{"fn":"ymPowChallenge","args":["hello",0],"ok":"a695ec5c3ddda467c7e57fb7a62fbd65d7f1cfe62fcaf4e3d41744a69fb001f0"}
+{"fn":"ymPowChallenge","args":["emoji \ud83d\udc4d\ud83c\udffd mix",9223372036854775807],"ok":"7bb4b49229f5af550ac6b3c9e99460d3c71b9b59eaa61a10ff7cd418e3f11ad3"}
+{"fn":"ymPowChallenge","args":["./x/**/*.json",2147483647],"ok":"563e8d767b3622459dbdb150e721bdd01982f771d71f501dbaaff09b09d09b5d"}
+{"fn":"ymPowChallenge","args":["Hello World",100],"ok":"7c9af1b066068c7c2a80a55a817e1504700b6caedcf4a0dfee30f4a3f78d06be"}
+{"fn":"ymPowChallenge","args":["tab\tseparateda",100],"ok":"2aef2a2295cdee60ff2f489916b09a0b604b37868842fb649e00204eb73cdb46"}
+{"fn":"ymPowChallenge","args":["HELLOa:b:c",1],"ok":"bc2184ddb688e1164f4278f743253f03e9280920871d4e22cb16382ef1b8213f"}
+{"fn":"ymPowChallenge","args":["a:b:c",-1],"ok":"37e5c51211463ae8e9cc14d5d06b596938b6906ca7e96968c108b0ee1f77db36"}
+{"fn":"ymPowChallenge","args":["a.b.c",-1],"ok":"6f5e1625a2c68403d293a79632d5946392406f7f93c0a8afbe3bcd4da6b15b6e"}
+{"fn":"ymPowChallenge","args":["\u65e5\u672c\u8a9e\u306e\u30c6\u30ad\u30b9\u30c8Hello World",2],"ok":"83634df286fc814d93903e2eadc436d5f1f0696d7258f4b8becda46b9371407b"}
+{"fn":"ymPowChallenge","args":["a\ud83d\ude00b\ud83d\ude00c",1],"ok":"2ed7e9130b4b705affd417210c3c080f89f98ec21aaec0b232a55f203be175cf"}
+{"fn":"ymPowChallenge","args":["./x/**/*.json",42],"ok":"1f4d080c469e1b7c2efb7bcd422b83169c0439038f818357b3b30c2b34ba8033"}
+{"fn":"ymPowChallenge","args":["line1\nline2",1],"ok":"3c7149dd68c4d9d421eedba75612d034ce1d3833ce8e2906d7279e8457ca4a14"}
+{"fn":"ymPowChallenge","args":["emoji \ud83d\udc4d\ud83c\udffd mix\u0130stanbul",2],"ok":"603d20c06699e05669622af17ea4387c5ea95b72e6618540d16a17d2bda19579"}
+{"fn":"ymPowChallenge","args":["key_name-1",42],"ok":"8ce894edb6acc0e54eda252c5bb5b6cc836c40756fb267e9598533b755ec237c"}
+{"fn":"ymPowChallenge","args":["emoji \ud83d\udc4d\ud83c\udffd mix",-100],"ok":"c0dadd7b10a0a9c4d9d163c3a813324538fdd599dec4076f19b17589fa80ff38"}
+{"fn":"ymPowChallenge","args":["key_name-1",7],"ok":"a324001ecccdc733eeb066101df785a5fc29c260644036e646e29c0de47a5353"}
+{"fn":"ymPowChallenge","args":["{name} has {count} items",2],"ok":"8b62e23af964c3cd370df996665fbf99dde29def70515d5b06a0e49b99efdcc9"}
+{"fn":"ymPowChallenge","args":["helloa.b.c",9223372036854775807],"ok":"9ced081e335d13c9396001bdca128cf2514b7b3d13b288011a3a34e0f106a3c3"}
+{"fn":"ymPowChallenge","args":["stra\u00dfe",1],"ok":"5146d8fedcc525f2051ffc1c8121b4320c3168d4b428d68d2c1e149281020a2e"}
+{"fn":"ymPowChallenge","args":["src/a/b.ts",-2147483648],"ok":"0668af49b68b995ab75316da5ed1e514e2a832fce08058662e6146cbef282e6e"}
+{"fn":"ymPowChallenge","args":["a:b:c",-2147483648],"ok":"408ed734ab87ef04ae6ba6a0243c84bdb02c4b88e0315deacbcc91d7414a43ab"}
+{"fn":"ymPowChallenge","args":["hello",2147483647],"ok":"2e240238d926b480e74a04c20bd90254025d55493a2560a5511d198129385db0"}
+{"fn":"ymPowChallenge","args":["trailing.",1],"ok":"732e533685403b5733139ce860df7036c1cf542620ffd8a5ceb31be9b1812a75"}
+{"fn":"ymPowChallenge","args":["{name} has {count} items",1],"ok":"75663b95cc1c7e102497a21858c4e6c36698235a999ede9bd5a1980245264417"}
+{"fn":"ymPowChallenge","args":["emoji \ud83d\udc4d\ud83c\udffd mix",42],"ok":"8af1ba56eff636a5e4b4fc82d7db2976b19e70860901a5983c423f5a274d3dcc"}
+{"fn":"ymPowChallenge","args":[":",-2147483648],"ok":"55cc2700b9ba337a1e73d30201fb03825d8d58eb07ddeab8bb3c3917d1ca53a8"}
+{"fn":"ymPowChallenge","args":["\ufeffbom",255],"ok":"2b02df3938f8123565452967415b59c86777d275f47a0b6621bfaf9e5cefcce0"}
+{"fn":"ymPowChallenge","args":["line1\nline2",7],"ok":"8780a2fb5ece170aeeed6680492d44a87e16b1342ec1d1f20c6a532b0801e6b2"}
+{"fn":"ymPowChallenge","args":["abc  padded  ",1],"ok":"3ff990a9726f3d8e1eb7e74a710f348d8908517695dc6fdf924e4a3eef3d8b1b"}
+{"fn":"ymPowChallenge","args":["emoji \ud83d\udc4d\ud83c\udffd mix\u03a3\u038a\u03a3\u03a5\u03a6\u039f\u03a3",0],"ok":"e3fd6016b2ecbdc7f5737a899265938c46dbc04b1ea35e933c8d2bf51fc000dc"}
+{"fn":"ymPowChallenge","args":["emoji \ud83d\udc4d\ud83c\udffd mix",7],"ok":"69a54e2d8e97e5ea7c4a754f6e3671c65967f20f6571ca7429df010cb8025686"}
+{"fn":"ymPowChallenge","args":["a\ud83d\ude00b\ud83d\ude00c",255],"ok":"1690c44609f60a8e13a37cca41a08c41d25add07bef6fcfda7fd407242e4fa59"}
+{"fn":"ymPowChallenge","args":["",0],"ok":"b51e5075dccf631d48a20cb1cd96e38ed78218880dde495224558f97139c176e"}
+{"fn":"ymPowChallenge","args":["\u0130stanbulemoji \ud83d\udc4d\ud83c\udffd mix",0],"ok":"758eb1a571d5253b92cfaf0e98e5bff0ff0d60eadbc453f8b3d5adf3df6a589c"}
+{"fn":"ymPowChallenge","args":[".leading",9223372036854775807],"ok":"b5e50be53ef5e26a8e1ddc18e5dd4fbb25194f225947be94188f614253c37de4"}
+{"fn":"ymPowChallenge","args":["ns:key.path",42],"ok":"e979b5c0788d79bd3b645e61436dc540e1ccab1892eb9220bd094f203628b1c5"}
+{"fn":"ymPowChallenge","args":["abc\ud83d\ude00",9223372036854775807],"ok":"29eb2e5380488dc359af723ab48dfec5e4b724102279b72accf47797a23fbab6"}
+{"fn":"ymPowChallenge","args":["a..b",-1],"ok":"8fdaf02c9c5eac11c3d8bbce1c658d533607a7f0192082f8b18ae0f466d44af5"}
+{"fn":"ymPowChallenge","args":["a:b:c",0],"ok":"835f1a5060cc5bc2605a3f26eaa7f958649e9254652bdfed6b8e69e6b74402cd"}
+{"fn":"ymPowChallenge","args":["\ufeffbom",100],"ok":"7e3b7949cfacf334b3550876bdca84c12a4afb3660c1550f0652c133e4fed378"}
+{"fn":"ymPowChallenge","args":["a.b.c",255],"ok":"ac4dfad1da49d08a2b64a45c9e707d80fadb68ffb9b9aeb1e8a063d1d302fc78"}
+{"fn":"ymPowChallenge","args":["a",2],"ok":"462c7c8994a905b59140b407a9d683d14d3de11f0591fb4b0b0fa5bd4232016c"}
+{"fn":"ymPowChallenge","args":["e\u0301",2147483647],"ok":"eed1418fa8b3cb34457fdad1f8ecbc6a61402bd5d4da98b4c140652767ad8dea"}
+{"fn":"ymPowChallenge","args":["  padded  HELLO",42],"ok":"75d27c7485248889c58f56fdd04d914055e10a6fd14cf5b344f2d944b0a6f173"}
+{"fn":"ymPowChallenge","args":["a",2147483647],"ok":"94742614e1c53cda8ccc41607d4d8b3a08b588ef2a55a070fa8f2c7f413b9284"}
+{"fn":"ymPowChallenge","args":["emoji \ud83d\udc4d\ud83c\udffd mix",2147483647],"ok":"d3280cac60a6b7ab33108f72e5b5cdd27f9c44e8c2672e244bfa92e60166fe05"}
+{"fn":"ymPowChallenge","args":["src/a/b.ts",-1],"ok":"dbfa265d20569789446d84b8f61bb79b6f41c4ab1208c142b2c3fe8a254d1975"}
+{"fn":"ymPowChallenge","args":["stra\u00dfe",7],"ok":"addfacec1e4b29fd67ff4ebdbef2cd067087f91e976174cff4dd3ed1b609fc56"}
+{"fn":"ymPowChallenge","args":["abc",2147483647],"ok":"637d8e922da9939b32c1fa1c819e91e91de80fecb0f1709adf80efbff73ad977"}
+{"fn":"ymPowChallenge","args":["src/a/b.ts",0],"ok":"371d4ba0db726e35304c4ab6747658fa804cd8491a0286067bb5087d0dce96e3"}
+{"fn":"ymPowChallenge","args":["a.b.c",7],"ok":"aee4116d11caa604bd9471741797297be547d0c062191d5eb4d8b59e85f9a8d0"}
+{"fn":"ymPowChallenge","args":["stra\u00dfe",-100],"ok":"9b866191c204d4dc78fbba9eb45066d76623fee0eb9b0c7cdd5d538ca5e54719"}
+{"fn":"ymPowChallenge","args":["\u0130stanbul",0],"ok":"5bcb8f04854c9a05eba5dc25c6b875ee7f8c175c4907b579bd0605e4c3188f45"}
+{"fn":"ymPowChallenge","args":["e\u0301",-100],"ok":"841b2366fb29518a9a8f01e2cacddc65eabc66762aa2a1ee9b0fbad0281c489d"}
+{"fn":"ymPowChallenge","args":["emoji \ud83d\udc4d\ud83c\udffd mixa:b:c",1],"ok":"5df964cbf997378d722b9dbff82b89941714a5c490287f9cfe59ee37bd2c278b"}
+{"fn":"ymPowChallenge","args":["hello world",255],"ok":"bf1acd0aae9a80242ba216922f8330b3c1a80703f539507ea2be45fc6d6903f1"}
+{"fn":"ymPowChallenge","args":["\u0130stanbul",-100],"ok":"185110fae1885aaef0de4c1db59a7be4c298191b569bb023b643125e66d0fecc"}
+{"fn":"ymPowChallenge","args":["\ufeffbom",42],"ok":"7e2fed64aab881f9cd24df75cfedd54c9d2f6db19a868175d643978bbbc13b8e"}
+{"fn":"ymPowChallenge","args":["ab",255],"ok":"a46d76e3b1410503db57885a598fc56fa48072f23a7da7061232c6082cb3534c"}
+{"fn":"ymPowChallenge","args":["a.b.c",-2147483648],"ok":"7f03aef1e61c67152ae645eed9d69121a1455bd1d7037f95576df886b1e4bdaf"}
+{"fn":"ymPowChallenge","args":["\ufeffbom",0],"ok":"8ffa1f76b98ad016e0c5b5663cdc43095e95238455221ed5ae679a4d8b3658bd"}
+{"fn":"ymPowChallenge","args":["Hello World",9223372036854775807],"ok":"441b8f15f3328f8c84639c1a23de23b4e3c069825e37afb4ac63754083f43d7d"}
+{"fn":"ymPowChallenge","args":["  padded  ",-100],"ok":"5dd2124152dff0899fda938555e93f4f55d7f798cceb75d14dc607bcea476e69"}
+{"fn":"ymPowChallenge","args":["ns:key.path",9223372036854775807],"ok":"bec2ecb5c36405324c6ca2d18d057874e528eb13b48c16c587a1ff6daafb0f22"}
+{"fn":"ymPowChallenge","args":["a:b:c",42],"ok":"461b7c188741c282286419cea266e0890124d395d19464ebe46ddbcf0aa8c31d"}
+{"fn":"ymPowChallenge","args":["trailing.",0],"ok":"01b5c8b363b1be5286c9d39c9fd9693c0569781a1ecef69a6968288c226a742a"}
+{"fn":"ymPowChallenge","args":["tab\tseparated",2147483647],"ok":"c8b9008df595db3e592a7f1bd25d764e288123052107d888f91524608a1b2418"}
+{"fn":"ymPowChallenge","args":["{name} has {count} items{name} has {count} items",2147483647],"ok":"b0b3f2ece7c067f16ded7c75246059149e6d7878b377cf3fbfcdc7ff6cec36ba"}
+{"fn":"ymPowChallenge","args":["key_name-1",2],"ok":"ae825f287a253675d3d186e26fde0b1e040ee384c77a57f785fd7a4c44dceb4e"}
+{"fn":"ymPowChallenge","args":["{name} has {count} items",42],"ok":"96ef4a16442caba80f9331925becfc115623b606d07a7a74be53cd1e350f7a76"}
+{"fn":"ymPowChallenge","args":["\ud83d\ude00",-1],"ok":"f1e8ab806b18166107252266fd253aaf9e6eb0d14c71e9d2976ac255c3f67f59"}
+{"fn":"ymPowChallenge","args":["trailing.",42],"ok":"e2dee0d0ef125c2ca00217b7252cbf1f082cbe0b768bf70b71fa930e983d6fc1"}
+{"fn":"ymPowChallenge","args":["  padded  ",42],"ok":"a1c84451c9317ba53fe82d27c33146a8375a01061a6038d614be60a0d8aa2471"}
+{"fn":"ymPowChallenge","args":["a",9223372036854775807],"ok":"803c44a289ae4dfd1891db36ef19a9ce60ab057e0fe27ba2216b544587c41b63"}
+{"fn":"ymPowChallenge","args":["trailing.{name} has {count} items",-100],"ok":"82e50e45362e993068e50bf4d7fa6011826ffcbbcb0d8c1048b4391203c1046c"}
+{"fn":"ymPowChallenge","args":["\u65e5\u672c\u8a9e\u306e\u30c6\u30ad\u30b9\u30c8",255],"ok":"588acb1eafca2d134f1ac59328712938dea05fb3ad9286e00c64caac5147a2d1"}
+{"fn":"ymPowChallenge","args":["key_name-1",0],"ok":"35f76d1410907d9e8e2718a2d110c4859a432dffc7a9c15ca3119fd4955aedf3"}
+{"fn":"ymPowChallenge","args":["trailing.\u00fcn\u00efc\u00f6d\u00e9",-2147483648],"ok":"0c76727861c021b962c11f2f73dcc83ae2b6cae86393c30ae3e2303f66b6fb30"}
+{"fn":"ymPowChallenge","args":["a.b.c",100],"ok":"2c37ac5338dcea9b49224d1bed622407bab8c9ec3826bee4c301df3cc3efdcf5"}
+{"fn":"ymPowChallenge","args":[":",-1],"ok":"bf908e6552b59add7ec76705cefdbf89b5cea173b1fd4324617afb9a353dc113"}
+{"fn":"ymPowChallenge","args":["e\u0301",42],"ok":"d772ea07c88da45962a78c2c824fe3952e81ce768d469e3eca5dab94be49a83e"}
+{"fn":"ymPowChallenge","args":["ab",42],"ok":"57a2eea7ff6fa852abcb74651a8ccfa1fd3de9c054e7b149518e6e1f9405e8c2"}
+{"fn":"ymPowChallenge","args":["h\u00e9llo w\u00f6rld",2147483647],"ok":"eec1a09d782360789e9cac4482374490a0b22083a1a8d314a930f5d8ce778809"}
+{"fn":"ymPowChallenge","args":["\ud83d\udc4d\ud83c\udffd thumbs",2147483647],"ok":"9eca9c0813e7d019fb220e9ebef9ce9e14055a1d37421d2afcfe7b463644b313"}
+{"fn":"ymPowChallenge","args":["\u65e5\u672c\u8a9e",2147483647],"ok":"8f1d5f500df1e30dd831c26b88629bbcdcd8a7facb6fe042847650ec3ee87a50"}
+{"fn":"ymPowChallenge","args":["",2147483647],"ok":"3339e02ac64eec1c74a0d13e05fdf909daffadfb759c6b91ce2bfe5d4445647c"}
+{"fn":"ymPowChallenge","args":["\u0130stanbul",2147483647],"ok":"6a38797cf68b3de7f52e708117ffd386be481dfc81e612705846d7a5a11e1cc0"}
+{"fn":"ymPowChallenge","args":["stra\u00dfe",2147483647],"ok":"d80b9181b77de4dc4c9ff769474844f075bfdcae2d41ad39c9d85235a06c65ab"}
+{"fn":"ymPowChallenge","args":["\u0131l\u0131k \u0131rmak",2147483647],"ok":"5bbc87089be7ec00f775a13085953028afb2e5f3e58f9d32d7aaa8650c3ef2be"}
+{"fn":"ymPowChallenge","args":["\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67 family",2147483647],"ok":"96a7ee5e1457a9302880e13958371d90068683afaa652042fa938b51df6c1bb5"}
+{"fn":"ymPowChallenge","args":["a\u00a0b",2147483647],"ok":"cd3091da9a7bc9d72b0f8fbf17190f3bed990a79536e04f1879c492c72792a30"}
+{"fn":"ymPowChallenge","args":["\u03a3\u038a\u03a3\u03a5\u03a6\u039f\u03a3",2147483647],"ok":"52244473c221d19aece779a5e03df556008d72c99920ee37f0ba4c67d206c786"}
+{"fn":"ymPowChallenge","args":["a\ud83d\ude00b",2147483647],"ok":"ec42064cc89de8b90470509d0b0e89e1543b35846f8a2cb9f44d87c137112631"}
+{"fn":"ymPowChallenge","args":["\ufeffbom",2147483647],"ok":"f8f5592bfe6c7c78a7bbf4fa4967a3e2fbc4d410ad6ef058054d30cbaeadf2c5"}
+{"fn":"ymPowChallenge","args":["a\u00b2b x\u00bd y\u2460",2147483647],"ok":"779d78088eeb9209d838dd904b3cf7aaaa79311e5036706c1fd3a86d26df8fff"}
+{"fn":"ymPowChallenge","args":["a\u2160b \u216b",2147483647],"ok":"21defb1597fe795a06d0878783f555762e787b4de155f8979f940b339ab97fc4"}
+{"fn":"ymPowChallenge","args":["a\ud801\udc00b \ud835\udc00bc",2147483647],"ok":"30984a49e5591011aca924e057954177f6a3cfb4d75d6212c3be8c9cac5f8b1c"}
+{"fn":"ymPowChallenge","args":["\u0915\u093f \u0663\u0664",2147483647],"ok":"4cd85c3b45f620abd119486b2de4ed880e535d86b02ea05501fbf4a603dba857"}
+{"fn":"ymPowChallenge","args":["a\ud83d\ude00b\ud83d\ude00c",-7],"ok":"d9d564e554d73ca232b78d779617677d8dad5c14dc44b8ea8e1e24a2a26a1cd9"}
+{"fn":"ymPowChallenge","args":["a\ud83d\ude00b\ud83d\ude00c",0],"ok":"31df36d376694f8eb75627915b90f209d4379344cfbe4529aa2418a48d778612"}
+{"fn":"ymPowChallenge","args":["a\ud83d\ude00b\ud83d\ude00c",2147483648],"ok":"c5d247cda5cadf0594032fa9161d7fbafc49631c04dbda9c4a32fc74b2e4d42d"}
+{"fn":"ymPowChallenge","args":["a\ud83d\ude00b\ud83d\ude00c",-2147483649],"ok":"61bfbbdc16b8201e2ea46cbc625e4be73d405c8bfe6529dece846e635802ee17"}
+{"fn":"ymPowChallenge","args":["a\ud83d\ude00b\ud83d\ude00c",9007199254740993],"ok":"44feca78e49c280c6cc9b7e0dabef39d87ed5bc456df2fa8209a37ac9a971c7b"}
+{"fn":"ymPowChallenge","args":["a\ud83d\ude00b\ud83d\ude00c",9223372036854775807],"ok":"fd205dfabca30332f11b89735a4e89fc4960c5aa9bbf4cf07d231d8695f17d0c"}
+{"fn":"ymPowChallenge","args":["a\ud83d\ude00b\ud83d\ude00c",-9223372036854775808],"ok":"5ce5344fd959fe8ac9542ad74b445124b0e30a178a20d1b7163687d1c8f6899d"}
 {"fn":"ymSolveProof","args":["key_name-1","trailing.","ΣΊΣΥΦΟΣ"],"ok":244}
 {"fn":"ymSolveProof","args":[".leading",":","./x/**/*.json./x/**/*.json"],"ok":316}
 {"fn":"ymSolveProof","args":["straße","ΣΊΣΥΦΟΣ","İstanbul"],"ok":190}

@@ -54,6 +54,22 @@ As implemented on 2026-11-10 in `src/zh/mangayun/src/eu/kanade/tachiyomi/extensi
 
 A 403 should be triaged at the failing boundary before changing code: API signing/proof, DTO/request payload, image host/Referer, or installed APK version. Keep sanitized status/body/host/headers and never include cookies or account tokens. Historical session `01a1c2f6-758c-7419-b7be-1dce69dd42ce` recorded that an initial hand-built signing probe used an empty nonce; reproduce client nonce/timestamp/proof generation before attributing a failure to server behavior.
 
+## Signing rotation (observed 2026-12-30)
+
+Live probes against `https://mangayun.com` on 2026-12-30, replayed from the site's own `assets/index-*.js` bundle, separated two independent gates behind the `HTTP 403 / 访问已被安全策略拦截` family of errors:
+
+| Probe | Result |
+| --- | --- |
+| old client salt + valid proof/signature, no `Origin`/`Referer` | 403 `访问已被安全策略拦截` |
+| old client salt + `Origin: https://mangayun.com` | 403 `访问已被安全策略拦截（签名校验未通过）` |
+| rotated salt + no `Origin`/`Referer` | 403 `访问已被安全策略拦截` |
+| rotated salt + `Origin` **or** `Referer` | 200 on `/api/details`, `/api/chapter-images`, `/api/search` |
+
+- The challenge salt is server-rotated; the current value matches the browser bundle's obfuscated builder. Only the salt changed — epoch window (300 000 ms), 12-unit path prefix, `00`-prefix proof target, 4096 attempt cap, body hashing, and the `path|bodyHash|ts|nonce|feat|proof|challenge` tuple are unchanged.
+- Same-origin `Origin`/`Referer` is now required on the signed API, independent of signature validity. `x-ym-vid` is sent by the web client but was not required in these probes.
+- `GET /api/community/feed` stayed reachable without signature or origin headers.
+- Evidence: 223 regenerated `ymPowChallenge` fixtures in `rust/core-rs/cases.jsonl` (all 1172 fixtures replayed against the Rust port), plus `MangaYunSigningTest` pinning the same vectors on the JVM side. Re-probe before assuming this snapshot still holds.
+
 ## Required regression checks
 
 - Verify home-section `data` wrapper; mixed search groups with one error; opaque chapter URL pass-through; invalid manga key behavior.

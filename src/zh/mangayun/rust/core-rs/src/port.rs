@@ -7,7 +7,7 @@
 
 use sha2::{Digest, Sha256};
 
-const YM_SALT: &str = "ym-cloud_ream-2026_v9-aegis_3c";
+const YM_SALT: &str = "ym-manga_yun-2026_v9-aegis_3c";
 const YM_FEAT: &str = "f";
 const YM_POW_MAX_ITERATIONS: i64 = 4096;
 
