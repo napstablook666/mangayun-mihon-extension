@@ -69,6 +69,7 @@ Live probes against `https://mangayun.com` on 2026-12-30, replayed from the site
 - Same-origin `Origin`/`Referer` is now required on the signed API, independent of signature validity. `x-ym-vid` is sent by the web client but was not required in these probes.
 - `GET /api/community/feed` stayed reachable without signature or origin headers.
 - Evidence: 223 regenerated `ymPowChallenge` fixtures in `rust/core-rs/cases.jsonl` (all 1172 fixtures replayed against the Rust port), plus `MangaYunSigningTest` pinning the same vectors on the JVM side. Re-probe before assuming this snapshot still holds.
+- The release workflow does not build the Rust port. `.github/scripts/test_mangayun_signing_parity.py` runs with the other repository script tests: it compares the Kotlin and Rust signing constants and replays every `cases.jsonl` fixture, so a one-sided salt rotation or stale fixture fails CI. Rotate the Kotlin core, `rust/core-rs/src/port.rs`, and `cases.jsonl` together, then re-pin `MangaYunSigningTest`.
 
 ## Required regression checks
 

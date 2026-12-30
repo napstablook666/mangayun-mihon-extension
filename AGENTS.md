@@ -42,6 +42,10 @@ size gate 计 `port.rs` 行数：测试放 `tests/`，不要放 port.rs 的 `cfg
 
 新增或调整浏览功能时，先写明用户从哪个入口进入、空输入与关键词各走什么请求、控件实际改变什么。结果返回后的本地隐藏不代表减少上游请求或提速。验收从用户报告的入口开始；API/分页单测通过只覆盖对应层，设备截图与安装版本另行记录在发布检查中。
 
+## 站点协议轮换：以线上 bundle 为准，双端口由 CI 校验
+
+站点加密参数（MangaYun 的 salt、签名元组、同源头要求）以线上页面 bundle 的实际逻辑为准，不把 `site-contracts.md` 的旧快照当现状。403 先跑差分探针（旧/新 salt × 有/无同源头），一次只变一个变量，结果写回契约。轮换 salt 时同步 Kotlin core、`rust/core-rs/src/port.rs` 和 `cases.jsonl`；CI 不构建 Rust，`.github/scripts/test_mangayun_signing_parity.py` 重放 fixture 并比对两侧常量，是 Rust 端口会被执行的唯一校验，提交前跑整套 `.github/scripts`。
+
 ## 发布
 
 APK 构建固定通过 GitHub Actions 执行，永远不在本地构建 APK。本地只运行代码检查和非 APK 测试。

@@ -9,6 +9,7 @@
 5. The repository `signingKey` must match the SHA-256 certificate fingerprint on both official APKs. The tracked verifier pins the certificate established by the released MangaYun APK; a metadata value that disagrees with the APK must not be treated as the signing identity.
 6. Generate release notes from the previous supported repository release (`vX.Y.Z` or `noymanga-vX.Y.Z`) and list both extension versions in the combined snapshot. Ensure checkout fetches all tags and history needed for that comparison.
 7. Stage the complete snapshot and verify it before any Release mutation. Upload to a draft, download it again, verify every APK and metadata file, then promote it as latest. A failed staging or uploaded-asset check must stop before promotion.
+8. When a signature or protocol constant changes, update the Kotlin core, `rust/core-rs/src/port.rs`, and `cases.jsonl` together, re-pin `MangaYunSigningTest`, and run the `.github/scripts` suite. CI does not build the Rust port; `test_mangayun_signing_parity.py` is the only executed check over it.
 
 ## After publishing
 
