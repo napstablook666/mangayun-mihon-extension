@@ -27,3 +27,10 @@
 - 本地：`cargo test`（6 条）、`kotlinc` 直编断言 227 条、`JUnitCore` 运行 `MangaYunSigningTest` 4 条、ktlint 检查改动文件、`.github/scripts` 单测全套含新增 parity 测试。
 - CI：v1.6.18 的 preview、main、tag 三个 run 全绿；release job 完成签名构建、暂存校验、草稿回读、提升 latest 与线上稳定链接校验；`repo.json` 中 MangaYun `1.6.18`/versionCode `106018`，APK 与图标 URL 均 200。
 - 设备：尚未在 Mihon 上安装官方 APK 确认详情、章节与图片加载；若此前装过 `mangayun-403-preview` 调试签名包需先卸载一次。
+
+## 发布记录
+
+- 本次发布 tag：`v1.6.19`，目标 commit `8a45122`（`main`）。
+- Tag 触发 run `52754357010`（Release extension repository）成功；并行 `main` run `52754328004`、NoyManga preview run `52754356993` 均成功。
+- Release 资产：`tachiyomi-zh.mangayun-v1.6.19.apk`、`tachiyomi-zh.noymanga-v1.6.1.apk`、`source.zip`、`repo.json`、`index.min.json`，均已上传。
+- `releases/latest` 指向 `v1.6.19`；`repo.json` 中 MangaYun `1.6.19` / `106019`，NoyManga `1.6.1` / `106001`；APK 与 PNG 图标 URL 均 200，`latest/download/repo.json` 与 `index.min.json` 均 200。
